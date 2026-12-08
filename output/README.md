@@ -10,6 +10,7 @@
 | [05. API 구현·미구현 현황표](03-backend/05_API_구현_미구현_현황표_20261206.md) | 2026-12-06 | 초기 작업표 22개 대비 실제 API 대응 현황 (검토용) |
 | [08. 화면 구현·미구현 현황표](04-frontend/08_화면_구현_미구현_현황표_20261206.md) | 2026-12-06 | Figma 통합 시안 13개 대비 화면 대응 현황 (검토용) |
 | [09. API 연동 요청·응답 결과서](04-frontend/09_API_연동_요청_응답_결과서_20261206.md) | 2026-12-06 | 기존 실측 요약·자동 검증·최종 로그 수집 계획 (검토용) |
+| [02. 전체 시스템 개략도](01-development-environment/architecture/02_Architecture_Description.md) | 2026-12-08 | 전체 서비스·공급·배포 개략도 (Draw.io·SVG) |
 
 11월 23일 점검 결과는 당시 상태의 기록이며, 현재 구현률이나 제출 완료율을 뜻하지 않는다. 2026-12-06 재조회에서 feature/dev HEAD는 `7123e7bb9aeda4a9c1c10863386414e7a60a822d`였고, CI와 배포 준비 관련 후속 증거가 확인되었다. 최신 상태는 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/dev/docs/prompt/Trend_Leader_Current_Work.md) 및 관련 PR에서 확인한 후 각 산출물에 반영한다. 이번 등록은 최신 16종 재평가를 수행한 것이 아니다.
 

@@ -1,0 +1,50 @@
+# Trend Leader — 02 전체 시스템 개략도
+
+> v1.0 | 2026-12-08 KST | B안(서비스·데이터 흐름 중심), 주요 인프라 포함
+> 구현 기준 feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c` (#153 통합). 마지막 확인 API 배포 기준 `0ee1cefae6b775a8181885296de5dca60d0f6b8e` (Release #2). 운영 최신 상태와 코드 HEAD를 동일시하지 않는다.
+
+## 1. 개략도
+
+![Trend Leader System Architecture](02_System_Architecture.svg)
+
+[편집 가능한 Draw.io 원본](02_System_Architecture.drawio) · [SVG 벡터 원본](02_System_Architecture.svg)
+
+기존 전시용 PPT의 Caddy–FastAPI–MariaDB 구조를 확장하여 모바일 서비스, 역할별 데이터 접근, 조건부 공급 및 개발·배포 흐름을 한 장에 배치했다. 실제 네트워크 배치도를 새로 실측한 것이 아니라 구현 및 배포 증거를 기반으로 한 논리 개략도이다. 도형의 경계는 책임과 실행 환경을 표현한다. 모든 공급원을 동시 활성화했다는 의미가 아니다.
+
+## 2. 구성 및 책임
+
+| 영역 | 책임 |
+| --- | --- |
+| Android | React Native/Expo, TypeScript, Axios, TanStack Query, SecureStore. HTTPS로 API 요청 |
+| Caddy | TLS 및 API Reverse Proxy. 실제 전체 라우팅 설정의 신규 실측은 하지 않음 |
+| Auth / Reader | 동일 FastAPI backend의 역할별 컨테이너. Auth는 계정·인증·맞춤 조회, Reader는 공개 목록·카테고리 SELECT. 독립 마이크로서비스로 과장하지 않음 |
+| DB 및 사진 | MariaDB 공유 서비스 DB, SQLAlchemy는 Backend의 ORM. Auth의 사진 저장은 영속 Profile Volume으로 분리 |
+| Collector | 선택된 공급원에 접근해 응답 정규화·분류·후보 선정 |
+| Independent Writer | Collector preview를 그대로 신뢰하지 않고 독립 재조회·검증, DB 중복 및 승인/권한 검사 후 적격 데이터만 Transaction으로 저장 |
+| 실행 제어 / Journal | systemd 기반 공급 실행 제어, 승인·예약·실행 간격·HOLD 및 결과 기록. Journal은 별도 관리 저장소이며 DB와 원자적 단일 Transaction이라는 의미가 아님 |
+| CI/CD | GitHub PR/CI, 별도 승인된 이미지 Release와 GHCR, 승인 기반 CD 및 검증. 운영 서버 자동 배포가 무조건 실행되는 구조가 아님 |
+| 모바일 빌드 | EAS exhibition 내부 배포 APK 경로, Backend 이미지 발행과 별도 |
+
+화살표는 호출/논리 데이터 전달 및 배포 흐름이다. 외부 공급원→Collector/Writer 선은 응답 데이터 방향을 뜻하며 실제 HTTP는 각 역할이 독립적으로 요청한다. 점선 화살표는 조건부 공급 경로이다. Wikidata는 기존 개체 검증 경로이며 모든 R20 공급에 필수인 공급원으로 표시하지 않는다. SearchApi 검색 관심도, IGDB Visits 관측, Godot 공식 Release를 동일한 인기 랭킹 지표로 해석하지 않는다.
+
+## 3. 구현과 운영 상태 구분
+
+- 12/7 PR #153 R20 코드 dev 통합, 동일 dev SHA [CI 47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297) success 확인.
+- API Release #2 및 12/4 Auth/Reader cutover/health 확인 이력 유지. 12/6 사용자 읽기 전용 확인에서 3개 저장/노출 및 APK 동일 조회 보고(역사적 스냅샷, 최종 APK 전체 Acceptance 아님).
+- R20 운영 준비 PR #154 및 R17 PR #150은 Draft. R17 검사 HOLD, 마지막 확인 Timer disabled. R20 실제 운영 전환·공급 미승인/미검증. 최신 R20 코드가 이미 Lightsail API/공급 runtime에 배포되었다고 표현하지 않는다.
+- WSL 공급 철회 유지, WSL 데이터 이전 HOLD. 개발 및 CI 테스트 DB와 운영 DB 분리. CI의 실제 Linux/MariaDB 격리 검증은 운영 성공과 별개.
+- 실제 주소, credentials, 내부 계정명, 승인 파일 경로, DB 권한 명령 등 공개 제출에 불필요한 상세는 제외.
+
+## 4. 근거 (고정 revision)
+
+- [Current Work](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md): 최신 R20/12월 6일 조회 기록, Lightsail CD-01~11 및 기존 운영 상태.
+- [PR #153](https://github.com/Trend-Leader-capstoneProject/feature/pull/153), [PR #154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154), [PR #150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150): 코드 통합과 별도 운영 준비 구분.
+- [Local and Lightsail Environment Guide](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/onboarding/Trend_Leader_Local_and_Lightsail_Environment_Guide.md): 개발/배포 논리 구조.
+- [CD 구현 및 증거](https://github.com/Trend-Leader-capstoneProject/feature/tree/d5d3fb0b6d936740f7ee767e5ee49205698f931c/tools/exhibition_cd), [CI workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/ci.yml), [release workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/exhibition-release.yml), [EAS profile](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/frontend/eas.json). 초기 CI/CD guide의 CD 미구축 문구는 최신 배포 증거보다 우선하지 않는다.
+
+## 5. 검증 및 출력
+
+- SVG와 Draw.io XML 파싱 및 고유 cell ID/18개 연결선 source·target 검증 완료. Draw.io GUI에서 실제 편집/렌더는 별도 확인 필요.
+- SVG에서 Inkscape로 출력한 A4 가로 1페이지 PDF를 pdftoppm으로 렌더링해 한글·간격·연결선 및 각주를 시각 확인. PDF 텍스트 추출 확인. PNG 3508px 폭 출력.
+- 제출 PDF/PNG 및 16:9 PPT 삽입 PNG는 별도 다운로드로 제공. 이번 GitHub 반영은 동일 bytes의 Draw.io 및 SVG와 설명 문서로 한정(바이너리 직접 전달 경로 없음). SVG에서 PDF/PNG 재출력 가능.
+- 실제 운영 재검증·테스트 재실행·코드 변경·배포 없음. 본 산출물은 12/8 검토 기준이며 이후 운영 변경은 확인 후 별도 갱신한다.
