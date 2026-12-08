@@ -23,6 +23,8 @@
 | 11 | [단위 테스트 리포트](output/06-testing/11_Unit_Test_Report.md) | 최신 CI 및 단위 시험 범위 |
 | 12 | [통합 테스트 결과서](output/06-testing/12_Integration_Test_Report.md) | API–DB 및 R20 격리 검증 |
 | 13 | [시스템 테스트 결과서](output/06-testing/13_System_Test_Report.md) | 기존 증거·최종 Acceptance 계획 |
+| 15 | [CI/CD 구성 문서](output/08-ci-cd/15_CI_CD_Pipeline_20261208.md) | 실제 Workflow·CI·Release 증거 |
+| 16 | [배포 가이드](output/08-ci-cd/16_Deployment_Guide_20261208.md) | Lightsail·GHCR·EAS 및 승인 기반 운영 |
 
 최종 PPT와 Test 문서는 인덱스에서 후속 상태를 관리합니다. 위 목록은 작성 현황이지 최종 제출 완료를 의미하지 않습니다. 12/12 23:55 제출 공지 기준으로 필수 자료를 우선 정리합니다.
 
