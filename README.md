@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | 01 | [개발 환경 가이드](output/01-development-environment/01_Development_Environment_Guide_20261208.md) | 검토용 작성본 |
 | 02 | [전체 시스템 개략도](output/01-development-environment/architecture/02_Architecture_Description.md) | SVG 및 Draw.io |
+| 03 | [Git Repository 및 협업 관리](output/01-development-environment/03_Git_Repository_Collaboration_20261208.md) | 실제 PR·Branch·협업 이력 |
 | 04 | [DB 스키마 DDL](output/02-database/04_DB_Schema_Description_20261208.md) | 최신 Migration 기반 DDL 및 설명 |
 | 05 | [API 구현·미구현 현황표](output/03-backend/05_API_구현_미구현_현황표_20261206.md) | 초기 작업표 대비 |
 | 06 | [API 명세서](output/03-backend/06_API_Specification_20261208.md) | 최신 Router·Schema·오류 계약 |

@@ -7,6 +7,7 @@
 | 문서 | 기준일 | 성격 |
 |---|---|---|
 | [2학기 산출물 16종 정밀 점검](Trend_Leader_2학기_산출물_16종_정밀점검_20261123.md) | 2026-11-23 | 최초 증거 기반 관리 초안 (과거 기준점) |
+| [03. Git Repository 및 협업 관리](01-development-environment/03_Git_Repository_Collaboration_20261208.md) | 2026-12-08 | PR 154개·현재 39개 ref·과거 branch 이력 부록 (검토용) |
 | [04. DB 스키마 DDL](02-database/04_DB_Schema_Description_20261208.md) | 2026-12-08 | 17개 테이블 최종 논리 DDL 및 Migration 대조 (검토용) |
 | [05. API 구현·미구현 현황표](03-backend/05_API_구현_미구현_현황표_20261206.md) | 2026-12-06 | 초기 작업표 22개 대비 실제 API 대응 현황 (검토용) |
 | [06. API 명세서](03-backend/06_API_Specification_20261208.md) | 2026-12-08 | 서비스22·상태3 API 및 Swagger export 안내 (소스 기준) |
