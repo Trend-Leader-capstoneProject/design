@@ -15,6 +15,7 @@
 | 01 | [개발 환경 가이드](output/01-development-environment/01_Development_Environment_Guide_20261208.md) | 검토용 작성본 |
 | 02 | [전체 시스템 개략도](output/01-development-environment/architecture/02_Architecture_Description.md) | SVG 및 Draw.io |
 | 05 | [API 구현·미구현 현황표](output/03-backend/05_API_구현_미구현_현황표_20261206.md) | 초기 작업표 대비 |
+| 06 | [API 명세서](output/03-backend/06_API_Specification_20261208.md) | 최신 Router·Schema·오류 계약 |
 | 08 | [화면 구현·미구현 현황표](output/04-frontend/08_화면_구현_미구현_현황표_20261206.md) | Figma 통합 시안 대비 |
 | 09 | [API 연동 요청·응답 결과서](output/04-frontend/09_API_연동_요청_응답_결과서_20261206.md) | 기존 증거 및 추가 수집 계획 |
 | 10 | [시스템 통합 진행 현황](output/05-integration/10_System_Integration_Status.md) | 공통 시나리오 현황 |
