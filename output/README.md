@@ -20,6 +20,7 @@
 | [12. 통합 테스트 결과서](06-testing/12_Integration_Test_Report.md) | 2026-12-08 | API–DB/Frontend 계약 및 R20 격리 smoke 3/3 (검토용) |
 | [10. 시스템 통합 진행 현황](05-integration/10_System_Integration_Status.md) | 2026-12-08 | 사용자 8·운영 7 공통 시나리오 현황 (검토용) |
 | [13. 시스템 테스트 결과서](06-testing/13_System_Test_Report.md) | 2026-12-08 | 기존 실측·최종 R20/Android Acceptance 계획 (초안) |
+| [14. 버그·이슈 리포트](07-debugging/14_Bug_Issue_Report_20261208.md) | 2026-12-08 | 대표 13개 재현·원인·대응·회귀·한계 (검토용) |
 | [15. CI/CD 구성 문서](08-ci-cd/15_CI_CD_Pipeline_20261208.md) | 2026-12-08 | 실제 Workflow 3종 및 최신 CI/Release 검증 (검토용) |
 | [16. 배포 가이드](08-ci-cd/16_Deployment_Guide_20261208.md) | 2026-12-08 | Lightsail·GHCR·EAS 및 R20 운영 증거 (검토용) |
 

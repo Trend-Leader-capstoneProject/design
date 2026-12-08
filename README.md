@@ -25,6 +25,7 @@
 | 11 | [단위 테스트 리포트](output/06-testing/11_Unit_Test_Report.md) | 최신 CI 및 단위 시험 범위 |
 | 12 | [통합 테스트 결과서](output/06-testing/12_Integration_Test_Report.md) | API–DB 및 R20 격리 검증 |
 | 13 | [시스템 테스트 결과서](output/06-testing/13_System_Test_Report.md) | 기존 증거·최종 Acceptance 계획 |
+| 14 | [버그·이슈 리포트](output/07-debugging/14_Bug_Issue_Report_20261208.md) | 실제 문제 해결 및 방어 검증 사례 |
 | 15 | [CI/CD 구성 문서](output/08-ci-cd/15_CI_CD_Pipeline_20261208.md) | 실제 Workflow·CI·Release 증거 |
 | 16 | [배포 가이드](output/08-ci-cd/16_Deployment_Guide_20261208.md) | Lightsail·GHCR·EAS 및 승인 기반 운영 |
 
