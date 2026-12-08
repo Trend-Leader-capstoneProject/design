@@ -14,6 +14,8 @@
 | [01. 개발 환경 가이드](01-development-environment/01_Development_Environment_Guide_20261208.md) | 2026-12-08 | 최신 코드·환경·협업·CI/CD 대조 및 실행 안내 (검토용) |
 | [11. 단위 테스트 리포트](06-testing/11_Unit_Test_Report.md) | 2026-12-08 | 최신 CI 원본 로그 및 단위/격리 시험 범위 (검토용) |
 | [12. 통합 테스트 결과서](06-testing/12_Integration_Test_Report.md) | 2026-12-08 | API–DB/Frontend 계약 및 R20 격리 smoke 3/3 (검토용) |
+| [10. 시스템 통합 진행 현황](05-integration/10_System_Integration_Status.md) | 2026-12-08 | 사용자 8·운영 7 공통 시나리오 현황 (검토용) |
+| [13. 시스템 테스트 결과서](06-testing/13_System_Test_Report.md) | 2026-12-08 | 기존 실측·최종 R20/Android Acceptance 계획 (초안) |
 
 11월 23일 점검 결과는 당시 상태의 기록이며, 현재 구현률이나 제출 완료율을 뜻하지 않는다. 2026-12-06 재조회에서 feature/dev HEAD는 `7123e7bb9aeda4a9c1c10863386414e7a60a822d`였고, CI와 배포 준비 관련 후속 증거가 확인되었다. 최신 상태는 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/dev/docs/prompt/Trend_Leader_Current_Work.md) 및 관련 PR에서 확인한 후 각 산출물에 반영한다. 이번 등록은 최신 16종 재평가를 수행한 것이 아니다.
 

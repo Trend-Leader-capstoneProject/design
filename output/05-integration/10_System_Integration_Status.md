@@ -1,0 +1,94 @@
+# Trend Leader — 10 시스템 통합 진행 현황
+
+> v1.0 검토용 | 2026-12-08 KST | feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c`
+> 마지막 확인 API 제품 Release #2 `0ee1cefae6b775a8181885296de5dca60d0f6b8e`; 최신 dev와 배포본은 다르다.
+> 공통 시나리오 실행/판정의 원본: [13 시스템 테스트 결과서](../06-testing/13_System_Test_Report.md). 13번의 결과가 갱신되면 본 현황의 집계도 함께 갱신한다.
+
+## 1. 목적 및 분모
+
+교수 요구의 시스템 통합 진행 상황(시나리오 수/구현율)을 위해 실제 코드와 과거 검증 기록을 15개 대표 시나리오로 연결했다. U01~U08 사용자 서비스 8개, O01~O07 배포/공급/운영 7개. 작성자의 보고용 분류이며 공식 전체 요구사항 수, 1학기 전체 기능 수, 승인된 테스트 케이스 수 또는 최종 제품 완료율이 아니다. 기존 기능별 확정안/최신 R20 승인 경계를 변경하지 않는다.
+
+사용자 서비스 8개는 05·08 및 최신 계정/관심사/목록/설정 연결 코드에 대응한다. 기존 미구현 Google 로그인/상세/북마크/검색/커뮤니티를 완료로 세지 않는다. R20 운영 및 실제 데이터 품질을 기능 구현률에 섞지 않는다.
+
+## 2. 통합 구조
+
+~~~mermaid
+flowchart LR
+  APK["Android App"] --> API["HTTPS Caddy / Auth·Reader"]
+  API --> DB["MariaDB"]
+  EXT["승인된 외부 공급원"] -.-> C["Collector"]
+  EXT -.-> W["Independent Writer"]
+  C -.-> W
+  W -.-> DB
+  CI["GitHub CI / 승인 기반 배포"] --> API
+~~~
+
+실선: 서비스/배포 논리 경로. 점선: 조건부 공급 경로(실행 승인 아님). R20 code 통합과 실제 Runtime 운영 전환은 별개. 자세한 구조는 02번 산출물 참조.
+
+## 3. 정량 현황
+
+| 집계 | 결과 | 의미 |
+| --- | --- | --- |
+| 사용자 대표 기능 시나리오의 코드 대응 | 8/8 (100%) | 선정된 8개 구현 경로 존재. 초기 전체 기능 구현률/실기기 통과율 아님 |
+| 운영 대표 시나리오 | 7개 | 기존 실환경 경로 2, R20 운영 연계 필요 4, 데이터 결과 목표 1 |
+| 전체 대표 시나리오 | 15개 | 사용자 8 + 운영 7 |
+| 과거 한정 PASS | 4/15 (26.7%) | 해당 시점·환경의 좁은 핵심 관측 충족; 현재 최종 E2E 아님 |
+| 부분 관측 | 6/15 (40.0%) | 일부 동작/이전 실행 관측, 전체 최신 조건 미충족 |
+| 자동/번들 증거만 | 1/15 (6.7%) | 실기기 전수 결과 미확보 |
+| 운영 미실행 | 3/15 (20.0%) | R20 운영 전환/Probe/supply 별도 승인 및 실측 대기 |
+| 과거 목표 미달 | 1/15 (6.7%) | 데이터 품질/다양성 목표 실제 미달 기록 |
+| 최종 APK 공통 시나리오 전수 검증 | 미확정 | 현재 동일 환경·revision의 결과표 미확보. 역사적 PASS를 현재 통과율로 환산하지 않음 |
+
+서로 배타적인 증거 분류 합계 15개. 각 비율은 반올림. 실제 CI 3512 PASS/1 skip(단위·통합 혼합) 및 R20 standalone smoke 3/3은 11·12번에 기록된 동일 증거이며 이 시나리오의 독립 PASS 수에 합산하지 않는다.
+
+## 4. 시나리오별 현재 상태
+
+| ID | 범위 | 구현/운영 대응 | 실환경 증거 상태 | 기존 관측 |
+| --- | --- | --- | --- | --- |
+| U01 | 가입 및 최초 관심사 | 서비스 구현 대응 | 부분 관측 | OBS-03, 11/14 Expo Go 가입·최초 관심사 사용자 보고 |
+| U02 | 로그인·세션 복원 | 서비스 구현 대응 | 부분 관측 | OBS-03, 로그인·재시작 복원·오프라인 안내 보고 |
+| U03 | 공개 전체 목록 탐색 | 서비스 구현 대응 | 과거 한정 PASS | OBS-01, 10/5 Demo 25개 20→5, HIDDEN 제외·필터·원문 링크; 12/6 APK 조회만 확인 |
+| U04 | 맞춤 목록 및 관심사 변경 | 서비스 구현 대응 | 과거 한정 PASS | OBS-02, 10/15 PUT 200→GET 200 및 변경 목록 자동 표시 |
+| U05 | 프로필 관리 | 서비스 구현 대응 | 부분 관측 | OBS-03, 닉네임·사진 변경/복구·유지 보고 |
+| U06 | 비밀번호 변경·로그아웃 | 서비스 구현 대응 | 부분 관측 | OBS-03, 변경 후 현재 로그인 유지·재로그인·양쪽 로그아웃 보고 |
+| U07 | 회원 탈퇴 및 재가입 | 서비스 구현 대응 | 부분 관측 | OBS-03, 테스트 계정 탈퇴 보고; 동일 흐름 재가입/로그인 거부 미확인 |
+| U08 | 앱 설정 및 접근 | 서비스 구현 대응 | 자동/번들 증거만 | 앱 설정 인계: 자동 검사 및 Android 개발 번들 200; 최종 수동 확인 남음 |
+| O01 | HTTPS API 배포·인증 보호 | 기존 실환경 경로 확보 | 과거 한정 PASS | 12/4 CD-06/07 Auth/Reader ready 및 익명 맞춤 401, Release #2 |
+| O02 | 기존 IGDB 단회 수직 통합 | 기존 실환경 경로 확보 | 과거 한정 PASS | 11/24 WSL IGDB COMMITTED→Free Fire 목록/게임 필터→원문 이동 사용자 확인 |
+| O03 | R20 운영 전환 적격성 | R20 코드/격리 검증, 운영 미완 | 운영 미실행 | PR #154 Draft, 전환 격리 smoke PASS, 실제 preflight 대기 |
+| O04 | R20 비게시 Probe | R20 코드/격리 검증, 운영 미완 | 운영 미실행 | R20 코드/격리 검증 완료, 실제 R20-05 미실행 |
+| O05 | R20 실제 공급→API→APK | R20 코드/격리 검증, 운영 미완 | 운영 미실행 | 독립 Writer 및 Transaction/전환 smoke PASS; 실제 R20 supply 없음 |
+| O06 | 실제 공급 다양성·품질 | 실제 데이터 결과 목표 | 과거 목표 미달 | 12/3 WSL Explore 신규9/30; 12/6 Lightsail 비DEMO 조회3(2/6분야), Explore0 |
+| O07 | 반복 공급·운영 안전성 | R20 코드/격리 검증, 운영 미완 | 부분 관측 | 이전 WSL 4 cycle 기록 및 기존 6h 무인 목표; 최신 Timer disabled, R20 별도 cycle 승인 |
+
+H/P/A/N/F 상태는 역사적 증거의 수준이며 최종 판정 PASS/FAIL/BLOCKED/NOT_RUN과 구분한다. O02는 이미 확인한 과거 공급 경로를 보존하는 항목으로 R20 완료 조건의 대체재가 아니다.
+
+## 5. 실제 공급 성과 및 미달 기준
+
+| 기준점 | 실제 기록 | 해석 |
+| --- | --- | --- |
+| 11/24 WSL IGDB | COMMITTED, Free Fire 앱 카드 및 원문 이동 | 해당 단회 수직 통합 성공 |
+| 12/3 WSL | API 37개: Demo25 + Explore9 + legacy3, 신규9/30·Refresh3 | 기존 공급 목표 미달; 운영 데이터 이전 HOLD |
+| 12/5 Lightsail CD-11 | ELIGIBLE_NO_REQUESTS, provider_requests0/trend_dml0 | 당시 운영 준비 성공이지 신규 공급 성공 아님 |
+| 12/6 Lightsail read-only | 저장/노출3, GAME2·IT_DIGITAL1, 나머지4 Root0, Explore0, 이미지/관련기사0; APK 동일 조회 보고 | 당시 비DEMO 3건/2분야, 6분야 목표 미달. 현재 재고 아님 |
+| 12/7 R20 dev | #153 통합 및 동일 SHA CI 성공, 실제 격리 smoke 3/3 | 코드·격리 경계 검증, R20 운영 전환 미실행 |
+
+기존 30건 목표와 2차 시연 유효 고유 비DEMO 6분야 각1(권장2) 기준을 구분한다. Explore Q2+ 권장50%/Q3 권장1은 필수 합격 기준이 아니다. 5 Root R20 단독으로 6분야 달성을 보장하지 않는다. Demo나 만료 시간 연장으로 목표를 충족한 것으로 계산하지 않는다.
+
+## 6. 남은 통합 순서
+
+1. 기존 11·12번 자동/격리 증거는 재사용한다. 새 revision 변경의 영향 범위만 검증.
+2. 별도 R20 운영 채팅의 O03→O04→O05 승인 및 실측 결과를 13번에 기록한다. PR #154 Draft 상태, K1/K2 문구 확정은 실제 supply 이전 별도 필요. 기존 Slot6/WSL 철회/Timer disabled/승인 만료 보존.
+3. 동일 시각의 데이터 품질 O06과 승인된 cycle 안전성 O07 결과를 구분한다. 원래 무인 실행 목표를 없애지 않되 현재 승인 정책에 맞지 않는 Timer 활성화·반복 호출은 요구하지 않는다.
+4. 최종 Android APK 및 대상 API revision을 고정하고 U01~U08 필요한 Acceptance 및 O05 카드/원문 연결을 한 번에 검증한다. 기존 실측 로그 우선 재사용; 변경 영향 없는 과거 자료를 중복 실행하지 않는다.
+5. 13번의 최종 결과로 본 표/집계를 갱신한다. 미완료 또는 HOLD는 결과로 보존한다.
+
+## 7. 근거와 검증 경계
+
+- [Current Work (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md): EXP-R20 최신 인수인계, F-7/A04, CD-11, DEMO-DATA-01, 11/24 IGDB 최초 단회 수직 통합, 기존 E2E 목표 및 2차 시연 기준.
+- [PR #153](https://github.com/Trend-Leader-capstoneProject/feature/pull/153) 코드 통합, [PR #154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154) 운영 준비 Draft, [PR #150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150) R17 별도 Draft; [dev CI #47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297) success.
+- [계정/세션 인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/designs-feature/%EC%9C%A0%EC%A0%80%20%EB%B0%8F%20%EC%84%B8%EC%85%98/%EB%82%B4%EC%A0%95%EB%B3%B4_%EA%B3%84%EC%A0%95%EA%B4%80%EB%A6%AC/README.md), [맞춤 홈 명세 H4B](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/frontend-design/screens/personalized-main-screen-spec.md), [설정 인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/designs-feature/%EC%95%B1%20%EC%84%A4%EC%A0%95/README.md), [전체 목록 확정안](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/designs-feature/%EC%A0%84%EC%B2%B4_%ED%8A%B8%EB%A0%8C%EB%93%9C_%EB%AA%A9%EB%A1%9D_%EC%A1%B0%ED%9A%8C/Trend_Leader_%EC%A0%84%EC%B2%B4_%ED%8A%B8%EB%A0%8C%EB%93%9C_%EB%AA%A9%EB%A1%9D_%EC%A1%B0%ED%9A%8C_%EC%84%A4%EA%B3%84_%ED%99%95%EC%A0%95%EC%95%88_v1.0.14.md).
+- [05 API 현황](../03-backend/05_API_구현_미구현_현황표_20261206.md), [08 화면 현황](../04-frontend/08_화면_구현_미구현_현황표_20261206.md), [09 API 연동](../04-frontend/09_API_연동_요청_응답_결과서_20261206.md), [02 아키텍처](../01-development-environment/architecture/02_Architecture_Description.md).
+- [11 단위](../06-testing/11_Unit_Test_Report.md), [12 통합](../06-testing/12_Integration_Test_Report.md).
+
+이번 작업은 기존 증거를 읽고 보고용 시나리오를 분류한 것이며 새로운 테스트, 실제 API 호출, 공급, DB/권한 변경, APK 설치 및 배포를 수행하지 않았다. 운영 조건은 실행 전에 실제 환경에서 재확인해야 한다. 보고용 분모 및 상태 분류는 최종 제출 전 팀 확인 대상이다.

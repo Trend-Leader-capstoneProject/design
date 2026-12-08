@@ -17,6 +17,10 @@
 | 05 | [API 구현·미구현 현황표](output/03-backend/05_API_구현_미구현_현황표_20261206.md) | 초기 작업표 대비 |
 | 08 | [화면 구현·미구현 현황표](output/04-frontend/08_화면_구현_미구현_현황표_20261206.md) | Figma 통합 시안 대비 |
 | 09 | [API 연동 요청·응답 결과서](output/04-frontend/09_API_연동_요청_응답_결과서_20261206.md) | 기존 증거 및 추가 수집 계획 |
+| 10 | [시스템 통합 진행 현황](output/05-integration/10_System_Integration_Status.md) | 공통 시나리오 현황 |
+| 11 | [단위 테스트 리포트](output/06-testing/11_Unit_Test_Report.md) | 최신 CI 및 단위 시험 범위 |
+| 12 | [통합 테스트 결과서](output/06-testing/12_Integration_Test_Report.md) | API–DB 및 R20 격리 검증 |
+| 13 | [시스템 테스트 결과서](output/06-testing/13_System_Test_Report.md) | 기존 증거·최종 Acceptance 계획 |
 
 최종 PPT와 Test 문서는 인덱스에서 후속 상태를 관리합니다. 위 목록은 작성 현황이지 최종 제출 완료를 의미하지 않습니다. 12/12 23:55 제출 공지 기준으로 필수 자료를 우선 정리합니다.
 
