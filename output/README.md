@@ -12,6 +12,8 @@
 | [09. API 연동 요청·응답 결과서](04-frontend/09_API_연동_요청_응답_결과서_20261206.md) | 2026-12-06 | 기존 실측 요약·자동 검증·최종 로그 수집 계획 (검토용) |
 | [02. 전체 시스템 개략도](01-development-environment/architecture/02_Architecture_Description.md) | 2026-12-08 | 전체 서비스·공급·배포 개략도 (Draw.io·SVG) |
 | [01. 개발 환경 가이드](01-development-environment/01_Development_Environment_Guide_20261208.md) | 2026-12-08 | 최신 코드·환경·협업·CI/CD 대조 및 실행 안내 (검토용) |
+| [11. 단위 테스트 리포트](06-testing/11_Unit_Test_Report.md) | 2026-12-08 | 최신 CI 원본 로그 및 단위/격리 시험 범위 (검토용) |
+| [12. 통합 테스트 결과서](06-testing/12_Integration_Test_Report.md) | 2026-12-08 | API–DB/Frontend 계약 및 R20 격리 smoke 3/3 (검토용) |
 
 11월 23일 점검 결과는 당시 상태의 기록이며, 현재 구현률이나 제출 완료율을 뜻하지 않는다. 2026-12-06 재조회에서 feature/dev HEAD는 `7123e7bb9aeda4a9c1c10863386414e7a60a822d`였고, CI와 배포 준비 관련 후속 증거가 확인되었다. 최신 상태는 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/dev/docs/prompt/Trend_Leader_Current_Work.md) 및 관련 PR에서 확인한 후 각 산출물에 반영한다. 이번 등록은 최신 16종 재평가를 수행한 것이 아니다.
 
