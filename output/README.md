@@ -11,6 +11,7 @@
 | [04. DB 스키마 DDL](02-database/04_DB_Schema_Description_20261208.md) | 2026-12-08 | 17개 테이블 최종 논리 DDL 및 Migration 대조 (검토용) |
 | [05. API 구현·미구현 현황표](03-backend/05_API_구현_미구현_현황표_20261206.md) | 2026-12-06 | 초기 작업표 22개 대비 실제 API 대응 현황 (검토용) |
 | [06. API 명세서](03-backend/06_API_Specification_20261208.md) | 2026-12-08 | 서비스22·상태3 API 및 Swagger export 안내 (소스 기준) |
+| [07. 핵심 비즈니스 로직](03-backend/07_Core_Business_Logic_20261208.md) | 2026-12-08 | 핵심 로직 8개·실제 코드 발췌 및 검증 근거 (검토용) |
 | [08. 화면 구현·미구현 현황표](04-frontend/08_화면_구현_미구현_현황표_20261206.md) | 2026-12-06 | Figma 통합 시안 13개 대비 화면 대응 현황 (검토용) |
 | [09. API 연동 요청·응답 결과서](04-frontend/09_API_연동_요청_응답_결과서_20261206.md) | 2026-12-06 | 기존 실측 요약·자동 검증·최종 로그 수집 계획 (검토용) |
 | [02. 전체 시스템 개략도](01-development-environment/architecture/02_Architecture_Description.md) | 2026-12-08 | 전체 서비스·공급·배포 개략도 (Draw.io·SVG) |
