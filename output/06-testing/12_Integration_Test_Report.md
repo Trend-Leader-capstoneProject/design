@@ -1,7 +1,7 @@
 # Trend Leader — 12 통합 테스트 결과서
 
-> v1.0 검토용 | 작성 2026-12-08 KST | feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c`
-> 최신 실행 2026-12-07 push CI #47744324297 (attempt 1). 13 시스템 테스트/운영 및 전체 APK는 별도.
+> v1.0 검토용 | 작성 2026-12-09 KST | feature/dev `17594a40c535fec197746f87bb604ab183e491bb`
+> 최신 실행 2026-12-08 push CI #47988821396 (attempt 1). 13 시스템 테스트/운영 및 전체 APK는 별도.
 > 연계: [11 단위 테스트 리포트](11_Unit_Test_Report.md), [09 API 연동 결과서](../04-frontend/09_API_연동_요청_응답_결과서_20261206.md).
 
 ## 1. 목적과 범위
@@ -12,7 +12,7 @@ API–Service–Repository–MariaDB, 인증·계정의 세션 및 저장 정합
 
 | 범위 | 정량 결과 | 판정/제한 |
 | --- | --- | --- |
-| Backend 일반 회귀(단위+통합 혼합) | 2955 passed, 1 skipped, 42 warnings | 동일 dev CI success; 통합-only 개수 미확정 |
+| Backend 일반 회귀(단위+통합 혼합) | 2979 passed, 1 skipped, 42 warnings | 동일 dev CI success; 통합-only 개수 미확정 |
 | Frontend Jest(단위+Component/Client 계약) | 32 suites / 289 tests PASS | 실제 네트워크 E2E 아님 |
 | R20 별도 격리 smoke | 3개 스크립트 실행 / 3개 성공 (100%) | 실제 Linux 및 일회용 MariaDB; 운영 아님 |
 | R20 세부 로그 확인점 | 22개 named PASS checkpoint(4+12+6) | 3개 smoke 내부의 관측 지점. 별도 독립 pytest 케이스로 더하지 않음 |
@@ -20,7 +20,7 @@ API–Service–Repository–MariaDB, 인증·계정의 세션 및 저장 정합
 
 실제 CI 로그를 조회하여 상기 수치를 확인했다. 11번과 동일한 실행 결과이며 두 보고서 간 중복 합산 금지. 통합 테스트 전체 계획 케이스 분모 및 분리 실행 결과가 없어 API–DB 및 Front–Back 전체 통합 진행률을 임의 산정하지 않는다. 100%는 독립 R20 smoke 스크립트 3개의 실행 성공률에만 적용한다.
 
-근거: [CI run 47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297), [Backend Job 원본 로그](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297/job/146382536050), [Frontend Job 원본 로그](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297/job/146382535786), [CI workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/ci.yml).
+근거: [CI run 47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396), [Backend Job 원본 로그](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396/job/147215774103), [Frontend Job 원본 로그](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396/job/147215774514), [CI workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/ci.yml).
 
 ## 3. API–DB 및 Frontend 계약 대표 검증 매트릭스
 
@@ -106,20 +106,20 @@ I01~I06 파일에는 pytest integration marker가 존재한다. I07~I08은 Mock 
 | 12/04 | Lightsail Auth/Reader ready, 비인증 맞춤 401 | 실제 배포 후 확인 이력 |
 | 12/06 | 저장/노출 3건, APK 동일 조회 보고 | 기존 운영 read-only 관측; 전체 APK Acceptance 아님 |
 
-마지막 행은 [Current Work](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md)의 DEMO-DATA-01-A/C 사용자 보고이다. 마지막 확인 배포 revision 0ee1cefa와 dev d5d3fb0을 구분한다. 서로 다른 실행의 결과를 합쳐 최신 전체 E2E 성공으로 판정하지 않는다.
+마지막 행은 [Current Work](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md)의 DEMO-DATA-01-A/C 사용자 보고이다. 마지막 확인 배포 revision 0ee1cefa와 dev 17594a4를 구분한다. 서로 다른 실행의 결과를 합쳐 최신 전체 E2E 성공으로 판정하지 않는다.
 
 ## 6. 결함 및 회귀 증거
 
 - 기존 관심사 수정 MariaDB 동시성 이슈의 실제 재현·재시도 전략: [ER_CHECKREAD 분석](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/backend/docs/issues/Trend_Leader_%EA%B4%80%EC%8B%AC%EC%82%AC_%EC%88%98%EC%A0%95_MariaDB_%EB%8F%99%EC%8B%9C%EC%84%B1_%EC%9D%B4%EC%8A%88_%EB%B6%84%EC%84%9D_%EB%B3%B4%EA%B3%A0%EC%84%9C_v1.0.md); I02와 연결.
-- R20 중간 CI에서 교차 공급원 SELECT 추가 후 기존 Mock 반환값 불일치로 2 FAIL 발생, 기존 테스트 의미를 유지하고 Mock 기대 수정 후 당시 2712 PASS. 최신 dev 2955 PASS 및 실제 격리 smoke 재확인. 중간 실패 수를 현재 실패 수로 합산하지 않는다.
+- R20 중간 CI에서 교차 공급원 SELECT 추가 후 기존 Mock 반환값 불일치로 2 FAIL 발생, 기존 테스트 의미를 유지하고 Mock 기대 수정 후 당시 2712 PASS. 최신 dev 2979 PASS 및 실제 격리 smoke 재확인. 중간 실패 수를 현재 실패 수로 합산하지 않는다.
 - PUBLIC 상속 GRANT의 진단 순서 문제는 격리 MariaDB 재현 후 검사 순서만 보완했고 권한 허용 범위를 완화하지 않았다. R20 MariaDB smoke의 해당 marker로 회귀 근거 확보.
 - 경고 42 및 skip 1은 11번과 동일 실행에서 나온 값. 개별 원인 전수 검토 및 marker별 수치 분리는 미완료.
 
 ## 7. 남은 통합/시스템 검증 및 최종 판정
 
-R20 코드 PR #153 dev 통합 및 격리 검증 성공은 확인했다. R20 운영 준비 PR #154 Draft, R17 #150 Draft, 마지막 확인 Timer disabled 및 실제 R20 공급/운영 전환 미승인 상태이다. 운영 실행은 본 결과서 작성으로 승인되지 않는다.
+R20 코드 PR #153/#154 dev 통합 및 격리 검증 성공을 확인했다. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. R17 #150 Draft 및 Timer disabled 유지. 운영 실행은 본 결과서 작성으로 승인되지 않는다.
 
-13번 시스템 테스트에 남겨 둘 범위: 승인된 운영 preflight/전환, 실제 공급원 요청·적격 검증·DB 저장 및 API readback, 최종 APK 동일 데이터 조회와 전체 사용자 시나리오, 실패/보류의 실제 증거. 공급 성공률/최종 시스템 완료율은 실제 증거 없이 산정하지 않는다.
+13번 시스템 테스트에서 운영 전환 및 비게시 Probe 실측을 보존한다. 남은 범위: 별도 승인된 실제 공급원 요청·독립 적격 검증·DB 저장 및 API readback, 최종 APK 동일 데이터 조회와 전체 사용자 시나리오, 실패/보류의 실제 증거. 공급 성공률/최종 시스템 완료율은 실제 증거 없이 산정하지 않는다.
 
 최종 제출 시 별도 승인된 격리 환경의 marker/fixture 기반 분류 및 JUnit 결과 확보를 고려하여 단위와 통합의 독립 실행 수를 확인한다. 그 전까지는 일반 회귀 혼합 수치와 smoke 3/3, 실제 관측의 범위만 보고한다.
 
