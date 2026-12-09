@@ -502,9 +502,9 @@ HASH = re.compile(r"[a-f0-9]{64}\Z")
 | 최초 R20 probe | 12/8 외부 요청1, 원본149, 적격0, EMPTY/HOLD |
 | R1 개정 | #154 통합, K1 및 원장 정책 개정 |
 | R1 Runtime 갱신 | [Draft PR #156](https://github.com/Trend-Leader-capstoneProject/feature/pull/156) 사용자 보고 12/8 16:01:28 KST, revision17594a4, 4/4 검사 성공, 요청/DML/GRANT/예산/승인 변경0 |
-| R1 추가 probe·신규 공급 | 해당 Draft 조회 시 실제 결과 미확보 |
+| R1 추가 probe·신규 공급 | 12/9 14:05:35 ordinal2 비게시 Probe 완료, raw176/selected0 EMPTY, Collector1/Writer0/DML0, 보호 검사3/3 PASS; 실제 신규 공급 미실행 |
 
-Draft HEAD `2639f5f9603adc83ad84919b691a537c0cf6224d`의 [인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/2639f5f9603adc83ad84919b691a537c0cf6224d/docs/prompt/Trend_Leader_Current_Work.md)는 사용자 제공 실측이며 아직 dev 미통합. 실제 서버 직접 접속 아님. 이전 [16 배포 가이드](../08-ci-cd/16_Deployment_Guide_20261208.md)는 이전 시점 스냅샷으로 최종 제출 전 갱신 필요.
+Draft HEAD `a69292394f76bb2b4828eae50bfb39e4c911f29b`의 [인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)는 사용자 제공 실측이며 아직 dev 미통합. 실제 서버 직접 접속 아님. 실행 후 실제 계정 잔액 미확인. [16 배포 가이드](../08-ci-cd/16_Deployment_Guide_20261208.md)와 동일 증거를 사용한다.
 
 ## 11. 결론
 
