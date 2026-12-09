@@ -24,7 +24,14 @@
 | [15. CI/CD 구성 문서](08-ci-cd/15_CI_CD_Pipeline_20261208.md) | 2026-12-08 | 실제 Workflow 3종 및 최신 CI/Release 검증 (검토용) |
 | [16. 배포 가이드](08-ci-cd/16_Deployment_Guide_20261208.md) | 2026-12-08 | Lightsail·GHCR·EAS 및 R20 운영 증거 (검토용) |
 
-11월 23일 점검 결과는 당시 상태의 기록이며, 현재 구현률이나 제출 완료율을 뜻하지 않는다. 2026-12-06 재조회에서 feature/dev HEAD는 `7123e7bb9aeda4a9c1c10863386414e7a60a822d`였고, CI와 배포 준비 관련 후속 증거가 확인되었다. 최신 상태는 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/dev/docs/prompt/Trend_Leader_Current_Work.md) 및 관련 PR에서 확인한 후 각 산출물에 반영한다. 이번 등록은 최신 16종 재평가를 수행한 것이 아니다.
+11월 23일 점검 결과는 당시 상태의 기록이며, 현재 구현률이나 제출 완료율을 뜻하지 않는다. 2026-12-06 재조회에서 feature/dev HEAD는 `7123e7bb9aeda4a9c1c10863386414e7a60a822d`였고, CI와 배포 준비 관련 후속 증거가 확인되었다. 최신 상태는 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/dev/docs/prompt/Trend_Leader_Current_Work.md) 및 관련 PR에서 확인한 후 각 산출물에 반영한다. 위 11월 점검 및 12월 6일 재조회는 역사적 기준점이다.
+
+## Final Review 진행 기록 (2026-12-09 KST)
+
+- 01~16 작성본 모두 확보(13번은 최종 Acceptance 전 검토용 초안). feature/dev `17594a40c535fec197746f87bb604ab183e491bb`, [CI #47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396) success: Backend 2979 + Frontend 289 + S0 116 + S1 152 = 3536 혼합 PASS, skip1, 별도 R20 smoke 3/3. 동일 실행을 중복 합산하지 않는다.
+- FR-02-B: 01/02/06/07/10/11/12/13/14/15/16번의 CI·운영 증거 및 상태 정합성 갱신. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인.
+- 10·13 공통 15개 시나리오: 과거 한정 PASS 5, 부분 관측 6, 자동/번들 증거만 1, 운영 미실행 1, 실행 완료·적격 미달 1, 과거 목표 미달 1. 최종 APK/E2E 완료율 아님.
+- 03/04/05/08/09번은 기존 기준점 보존. 초기 API 14/22 대응·서비스22/전체25, 화면 8/13 대응·실질11, DB17개 테이블은 유지. 09번 최종 APK 원본 로그, 13번 최종 Acceptance/실제 신규 공급 및 데이터 품질 결과는 미확보. 최종 링크·부록·민감정보 검토와 제출용 PDF/PPT는 별도 단계.
 
 ## 관리 기준
 
@@ -37,4 +44,4 @@
 
 ## 이후 산출물 작성 순서
 
-12월 12일 23:55 제출 공지 기준으로 최종 PPT, API 명세서 또는 전체 시스템 개략도, 개발 환경 문서, Test 문서를 우선 준비한다. 코드 링크 및 기존 작성 산출물도 제출한다. 01·02·05·08·09의 현재 작성본을 보존하고, 다음은 Test 문서(11~13)와 API 명세서(06), 시스템 통합 현황(10), 나머지 산출물 순으로 증거를 확인한다. PPT 파일 형식/전시 자료 인정 여부는 교수 확인 대상이다. 기존 16종 전체를 최종 제출 완료로 간주하지 않는다.
+12월 12일 23:55 제출 공지 기준으로 최종 PPT, API 명세서 또는 전체 시스템 개략도, 개발 환경 문서, Test 문서를 우선 준비한다. 코드 링크 및 기존 작성 산출물도 제출한다. 16종 작성본을 보존하며 Final Review에서 문서 정합성, 링크·부록·민감정보, 최신 실행 증거 및 최종 제출 형식을 순차 확인한다. PPT 파일 형식/전시 자료 인정 여부는 교수 확인 대상이다. 기존 16종 전체를 최종 제출 완료로 간주하지 않는다.
