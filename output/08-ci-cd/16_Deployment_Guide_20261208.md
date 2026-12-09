@@ -24,10 +24,10 @@ Auth/Reader는 동일 Backend의 role별 컨테이너이며 별도 독립 제품
 | 개발 통합 | 17594a40c535fec197746f87bb604ab183e491bb, #154 merge, [CI success](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396) | R20/R1 코드 통합 |
 | API 제품 | 0ee1cefae6b775a8181885296de5dca60d0f6b8e, [Release #2](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47068667961) | 12/4 실제 cutover 완료 |
 | CD helper | e7fd042c (NoCopy 보완) | 별도 설치/실제 stage/cutover 사용 기록 |
-| 공급 Runtime | d5d3fb0b6d936740f7ee767e5ee49205698f931c, 345 Backend blobs | 12/7 실제 R20 Runtime 배포 기록 |
+| 공급 Runtime | 17594a40c535fec197746f87bb604ab183e491bb, 345 Backend files | 12/8 R1-04 실제 국소 갱신(24개 변경), 12/7 d5d3fb0 배포 이력 보존 |
 | Android | 12/6 실제 APK 동일 목록 조회 사용자 보고 | 정확한 최종 build ID/전체 Acceptance 미확정 |
 
-API, CD helper, 공급 Runtime, APK의 revision을 독립적으로 관리한다. dev 최신이라는 이유로 기존 배포본이 갱신되지 않으며 R1 운영 적용은 별도 승인/검증 대상이다. 상세 근거: [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md).
+API, CD helper, 공급 Runtime, APK의 revision을 독립적으로 관리한다. dev 최신이라는 이유로 기존 배포본이 갱신되지 않으며 R1 Runtime 갱신은 12/8 실측 완료, 후속 실제 공급은 별도 승인/검증 대상이다. 상세 근거: [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md).
 
 ## 3. 배포 전 확인
 
@@ -100,11 +100,13 @@ CD-07 이전 제품의 성공 증거를 R20의 실제 공급 성공으로 바꾸
 | R20-OPS-06 | 12/7 17:09:05 R20_OPS06E_TRANSITION_PASS_NO_REQUESTS, 9/9, 실제 R20 최소 GRANT/session, 5 Root/30 active pair, 기존 기록 보존 | 실제 전환 검사 완료, 활성화 승인 아님 |
 | R20-OPS-07 | 12/7 17:21:17 R20_OPS07_ISSUED_NO_REQUESTS, 3/3 | 독립 예산 발급·봉인, 요청0 |
 | R20-OPS-08 | 12/8 12:21:27 최초 비게시 Probe, 외부 요청1, raw149, selected0, EMPTY/R20_NO_ELIGIBLE_CANDIDATE, ordinal1 HOLD | 공급원 연결/관측 성공, 적격성 미통과, Writer 생략 |
-| R20-R1 | #154 통합, dev 17594a4, CI #47988821396 success | 개정 정책/코드 통합; R1 Runtime 배포·새 Probe·실제 공급 증거 미확보 |
+| R20-R1 | #154 통합, dev 17594a4, CI #47988821396 success | 개정 정책/코드 통합 |
+| R1-04 | 12/8 16:01:28 Runtime 17594a4, 4/4 보호 검사 PASS, 요청/DML/GRANT/예산/승인 변경0 | 실제 Runtime 갱신 완료, API Release #2 보존 |
+| R1-05 | 12/9 14:05:35 ordinal2 비게시 Probe, raw176/selected0, Collector1/Writer0/DML0, 보호 검사3/3 PASS | EMPTY/적격성 미달, 신규 공급 없음 |
 
-OPS-08은 사용자 제공 일부 JSON이 잘려 최상위 최종 status, trend_dml 및 slot_disabled 등 suffix 미확보. 제품 설계상 probe 저장 없음과 실제 전체 출력 증거를 구분한다. 기존 보호 예산/승인/Journal 보존, 같은 ordinal 재실행/환급 금지, R1 후속 fresh ordinal도 별도 승인·배포/검증 필요. 기존 Timer를 활성화하거나 현재 적격 공급 성공을 보장하지 않는다. 상세 원본 [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md); [게시 운영 정책](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/operations/trend-publication/README.md).
+OPS-08은 사용자 제공 일부 JSON이 잘려 최상위 최종 status, trend_dml 및 slot_disabled 등 suffix 미확보. 제품 설계상 probe 저장 없음과 실제 전체 출력 증거를 구분한다. 기존 보호 예산/승인/Journal 보존, 같은 ordinal 재실행/환급 금지, R1 ordinal2는 별도 승인 아래 실행 완료; 후속 ordinal 및 실제 공급은 별도 결정·승인 필요. 기존 Timer를 활성화하거나 현재 적격 공급 성공을 보장하지 않는다. 상세 원본 [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md); [게시 운영 정책](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/operations/trend-publication/README.md).
 
-[10 통합 현황](../05-integration/10_System_Integration_Status.md)·[13 시스템 테스트](../06-testing/13_System_Test_Report.md)의 이전 운영 미실행 분류는 해당 문서 작성 시점 스냅샷. O03~O05를 최신 실측 및 R1 운영 증거에 따라 최종판에서 갱신해야 한다. 본 문서에서 기존 보고서 수치를 임의 재산정하지 않는다.
+[10 통합 현황](../05-integration/10_System_Integration_Status.md)·[13 시스템 테스트](../06-testing/13_System_Test_Report.md)와 동일 증거를 사용한다. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 현재 운영 상태를 새로 실측한 것은 아니다.
 
 ## 7. Android APK 배포
 
@@ -142,4 +144,4 @@ eas build --platform android --profile exhibition
 
 [로컬·Lightsail 환경 가이드](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/onboarding/Trend_Leader_Local_and_Lightsail_Environment_Guide.md) · [CD 승인 계약](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/tools/exhibition_cd/README.md) · [Release Workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/.github/workflows/exhibition-release.yml) · [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md). 기존 one-off helper/실측 파일은 승인된 관리 경로에서만 사용하고 제출용 저장소에 운영 자격증명이나 원본 운영 데이터 복제 금지.
 
-이번 작업은 실제 코드/CI/기존 사용자 실행 기록을 바탕으로 작성한 배포 가이드이다. SSH, Docker, GHCR, EAS, DB, 외부 공급 요청, 실제 새 deployment/rollback/설정 변경은 수행하지 않았다. B-2 직접 자동 배포, R1 운영 적용/공급, 최신 APK 전체 Acceptance, 실제 전체 데이터·프로필 파일 보존 전수 확인은 미완료 또는 별도 검증. 실제 운영은 이 문서가 아니라 최신 승인된 절차를 따른다.
+이번 작업은 실제 코드/CI/기존 사용자 실행 기록을 바탕으로 작성한 배포 가이드이다. SSH, Docker, GHCR, EAS, DB, 외부 공급 요청, 실제 새 deployment/rollback/설정 변경은 수행하지 않았다. B-2 직접 자동 배포, R1 신규 공급, 최신 APK 전체 Acceptance, 실제 전체 데이터·프로필 파일 보존 전수 확인은 미완료 또는 별도 검증. 실제 운영은 이 문서가 아니라 최신 승인된 절차를 따른다.
