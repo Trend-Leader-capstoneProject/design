@@ -116,7 +116,7 @@
 - 원인 범위: 실제 응답에서 범위/활성/시간/직접 유형 문맥 정책을 충족한 후보 없음. 검색량이 없거나 API 연결이 실패한 사건이 아니다. 직접 부적격15는 NO_TYPE_CONTEXT15, pending evidence14/제안0; 각 실제 개체의 사실 여부는 미확정.
 - 해결 방향: 승인된 R1 개정으로 표현 정규화·카탈로그/충돌 정책 및 진단 보강, 확정 EMPTY/NO_MATCH/429 후 기존 원장을 보존한 fresh ordinal probe를 허용. 명시 HOLD/미확정/partial의 보호 유지. TTL·검증 기준·예산을 임의 완화하거나 후보를 강제 저장하지 않음.
 - 코드 검증: #154 통합, 최신 [CI #47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396) success. 기존 R1 Final Review에서 명백한 충돌이 모호 keyword에 가려지는 정적 반례도 수정하고 회귀 추가.
-- 운영 검증: Draft #156 사용자 실측 12/8 16:01:28 KST R1-04 Runtime 갱신 4/4 PASS, revision17594a4, 기존 ordinal1/예약2/쿨다운 보존, 상태 IDLE/probe_complete=false, 요청/DML/GRANT/예산/승인 변경0. R1-05 후속 비게시 probe 결과 및 실제 신규 공급 증거는 조회 시 미확보. 운영 적용 성공과 후보 공급 성공 구분.
+- 운영 검증: [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 12/8 ordinal1 raw149/selected0에 이어 두 번째 표본도 적격0이며 표본 시점이 달라 R1 정책 개선 효과를 단정하지 않는다. 운영 적용 성공과 후보 공급 성공 구분.
 - 근거: [Current Work (고정 dev)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md), [PR #154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154), [Draft #156 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/2639f5f9603adc83ad84919b691a537c0cf6224d/docs/prompt/Trend_Leader_Current_Work.md), [07 핵심 로직](../03-backend/07_Core_Business_Logic_20261208.md).
 
 ### I12. DB Commit 결과 미확정 — 방어 검증
@@ -146,7 +146,7 @@
 | 회귀 | 원인에 맞는 시험 추가, 환경 변경보다 실제 import/의존성 계약 수정 |
 | 공급 | 별도 승인 및 예산, 적격성/독립 검증, HOLD와 정상 EMPTY의 의미 구분, 실제 공급량 및 APK 확인 |
 
-현재 우선순위는 R1 실제 비게시 검증 및 승인된 후속 공급, 최종 APK Acceptance와 제출 증거 갱신. I10은 외부 공급원 문제로 후순위, I13의 역사적 원인 미확정은 그대로 유지. 전체 의존성 lock과 실제 rollback/파일 전수 확인은 별도 개선 항목이다. 현재 코드 수정이나 운영 실행을 승인하는 문서가 아니다.
+현재 우선순위는 기존 두 비게시 표본의 결과 분석 및 별도 정책 결정·승인된 후속 공급, 최종 APK Acceptance와 제출 증거 갱신. I10은 외부 공급원 문제로 후순위, I13의 역사적 원인 미확정은 그대로 유지. 전체 의존성 lock과 실제 rollback/파일 전수 확인은 별도 개선 항목이다. 현재 코드 수정이나 운영 실행을 승인하는 문서가 아니다.
 
 ## 4. 최종 검증 범위
 
