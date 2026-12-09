@@ -61,7 +61,7 @@ Checkout/setup-python/setup-node는 해당 YAML의 v7 참조. 테스트 계정�
 
 로그 요약: All checks passed! / 2979 passed, 1 skipped, 42 warnings in 17.94s / Test Suites: 32 passed, 32 total / Tests: 289 passed, 289 total / 116 passed in 0.11s / 152 passed in 1.61s / R20_LINUX_IPC_SMOKE_PASS / R20_MARIADB_GRANTS_SMOKE_PASS / R20_A04_TRANSITION_MARIADB_SMOKE_PASS.
 
-[11 단위](../06-testing/11_Unit_Test_Report.md)·[12 통합](../06-testing/12_Integration_Test_Report.md)은 이전 SHA의 3512 PASS 기록이다. 최신은 +24 PASS, 두 실행을 합산하지 않는다. Test Report 최종판의 기준 SHA 갱신 필요. Skip/경고 원인 전수 분석 및 단위/통합별 독립 케이스 수는 미확정.
+[11 단위](../06-testing/11_Unit_Test_Report.md)·[12 통합](../06-testing/12_Integration_Test_Report.md)은 최신 SHA의 동일 3536 PASS 기록으로 갱신했다. 이전 3512 PASS 대비 +24 PASS이며 두 실행을 합산하지 않는다. Skip/경고 원인 전수 분석 및 단위/통합별 독립 케이스 수는 미확정.
 
 ## 5. Release pipeline
 
@@ -96,8 +96,8 @@ CD helper의 protected records, preflight/gate, deployment_guard, staging_contra
 
 ## 7. 최신 통합 및 한계
 
-PR #153 R20, #154 운영 증거 및 R1 개정 코드 통합(merge SHA 17594a4), 최신 dev CI success 확인. 실제 R20 Runtime은 별도 revision d5d3fb0이며, R1 신규 코드를 실제 운영에 적용하거나 재Probe한 증거는 없음. 최초 R20 Probe는 12/8 적격 후보0으로 HOLD; 성공한 CI와 외부 공급 적격률은 다른 지표이다. #150 Draft 및 #155 README PR은 별도 유지.
+PR #153 R20, #154 운영 증거 및 R1 개정 코드 통합(merge SHA 17594a4), 최신 dev CI success 확인. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 최초 R20 Probe는 12/8 적격 후보0으로 HOLD; 성공한 CI와 외부 공급 적격률은 다른 지표이다. #150 Draft 및 #155 README PR은 별도 유지.
 
 근거: [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md); [기존 CI-only 가이드(역사적)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/onboarding/Trend_Leader_CI_CD_Guide.md); [EAS 프로필](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/eas.json); [발행 증거 검증](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/tools/exhibition_cd/release_evidence.py); [운영자 서비스](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/tools/exhibition_cd/operator_service.py). 최신 API/CD 원본을 우선하며 이전 CI-only 설명을 현행 CD 미구현으로 해석하지 않는다.
 
-이번 산출물 작성은 코드/Workflow/Job 원본과 기존 사용자 운영 보고를 대조한 문서 작업이다. 새 CI dispatch, GHCR push/pull, 실제 서버 접속, 배포/DB/권한/공급 변경 또는 PR merge를 수행하지 않았다. 세부 설정, 실제 전체 APK E2E, R1 운영 검증은 별도.
+이번 산출물 작성은 코드/Workflow/Job 원본과 기존 사용자 운영 보고를 대조한 문서 작업이다. 새 CI dispatch, GHCR push/pull, 실제 서버 접속, 배포/DB/권한/공급 변경 또는 PR merge를 수행하지 않았다. 세부 설정, 실제 전체 APK E2E 및 신규 공급 검증은 별도.
