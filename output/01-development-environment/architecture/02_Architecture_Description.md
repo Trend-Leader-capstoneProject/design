@@ -2,6 +2,7 @@
 
 > v1.0 | 2026-12-08 KST | B안(서비스·데이터 흐름 중심), 주요 인프라 포함
 > 구현 기준 feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c` (#153 통합). 마지막 확인 API 배포 기준 `0ee1cefae6b775a8181885296de5dca60d0f6b8e` (Release #2). 운영 최신 상태와 코드 HEAD를 동일시하지 않는다.
+> 최종 정합성 검토 2026-12-09: dev `17594a40c535fec197746f87bb604ab183e491bb`, 운영 상태 갱신(개략도 구조 및 원본 유지).
 
 ## 1. 개략도
 
@@ -31,14 +32,14 @@
 
 - 12/7 PR #153 R20 코드 dev 통합, 동일 dev SHA [CI 47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297) success 확인.
 - API Release #2 및 12/4 Auth/Reader cutover/health 확인 이력 유지. 12/6 사용자 읽기 전용 확인에서 3개 저장/노출 및 APK 동일 조회 보고(역사적 스냅샷, 최종 APK 전체 Acceptance 아님).
-- R20 운영 준비 PR #154 및 R17 PR #150은 Draft. R17 검사 HOLD, 마지막 확인 Timer disabled. R20 실제 운영 전환·공급 미승인/미검증. 최신 R20 코드가 이미 Lightsail API/공급 runtime에 배포되었다고 표현하지 않는다.
+- R20 PR #154 dev 통합, R17 PR #150 Draft/HOLD. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 마지막 확인 Timer disabled. API 제품과 공급 Runtime revision은 구분한다.
 - WSL 공급 철회 유지, WSL 데이터 이전 HOLD. 개발 및 CI 테스트 DB와 운영 DB 분리. CI의 실제 Linux/MariaDB 격리 검증은 운영 성공과 별개.
 - 실제 주소, credentials, 내부 계정명, 승인 파일 경로, DB 권한 명령 등 공개 제출에 불필요한 상세는 제외.
 
 ## 4. 근거 (고정 revision)
 
 - [Current Work](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md): 최신 R20/12월 6일 조회 기록, Lightsail CD-01~11 및 기존 운영 상태.
-- [PR #153](https://github.com/Trend-Leader-capstoneProject/feature/pull/153), [PR #154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154), [PR #150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150): 코드 통합과 별도 운영 준비 구분.
+- [PR #153](https://github.com/Trend-Leader-capstoneProject/feature/pull/153), [PR #154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154), [PR #150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150): 코드 통합 및 R17 별도 보류. [최신 dev CI #47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396) success.
 - [Local and Lightsail Environment Guide](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/onboarding/Trend_Leader_Local_and_Lightsail_Environment_Guide.md): 개발/배포 논리 구조.
 - [CD 구현 및 증거](https://github.com/Trend-Leader-capstoneProject/feature/tree/d5d3fb0b6d936740f7ee767e5ee49205698f931c/tools/exhibition_cd), [CI workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/ci.yml), [release workflow](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/.github/workflows/exhibition-release.yml), [EAS profile](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/frontend/eas.json). 초기 CI/CD guide의 CD 미구축 문구는 최신 배포 증거보다 우선하지 않는다.
 
