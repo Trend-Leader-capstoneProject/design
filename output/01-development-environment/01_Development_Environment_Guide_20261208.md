@@ -2,6 +2,7 @@
 
 > 01번 산출물 | v1.0 | 2026-12-08 KST | 2학기 캡스톤 제출 및 개발자 환경 이해용
 > 코드 기준: feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c` (PR #153 R20 통합).
+> 최종 정합성 검토 2026-12-09: 최신 dev `17594a40c535fec197746f87bb604ab183e491bb`의 CI 성공 및 운영 증거 갱신. 기존 개발 환경 코드 링크는 작성 당시 고정 revision.
 > 마지막 확인된 API 배포 제품: `0ee1cefae6b775a8181885296de5dca60d0f6b8e` (Release #2). 운영 배포본과 최신 dev는 다르다.
 
 ## 1. 목적과 개발 기술
@@ -228,7 +229,7 @@ npm test -- --runInBand
 
 GitHub Actions: dev/main 대상 PR, dev push, 수동 실행. GitHub-hosted Ubuntu 24.04에서 Backend Ruff+pytest 및 격리 MariaDB/Linux R20 smoke, Frontend TypeScript+Jest, S0/S1 별도 프로세스 Job을 실행한다. R20 Linux/MariaDB smoke는 CI 전용 대상과 보호 조건을 검사하므로 일상 로컬 명령이나 운영 실행 절차로 복제하지 않는다. 테스트 실패 시 첫 실패 원인을 조사하고 보안 가드/테스트 완화로 통과시키지 않는다.
 
-**현재 dev 실제 증거:** [CI 47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297), 동일 SHA completed/success, Backend / Ruff + pytest, Frontend / TypeScript + Jest, S0 / S1 isolated 모두 success. 이번 작성에서 재실행·테스트 개수 재집계하지 않았으며 Test 문서에서 별도 정리한다.
+**현재 dev 실제 증거:** [CI 47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396), 동일 SHA completed/success, Backend / Ruff + pytest, Frontend / TypeScript + Jest, S0 / S1 isolated 모두 success. 원본 Job 로그의 3536 혼합 PASS/skip1 및 별도 smoke 3/3을 재확인했다. 이번 작업에서 테스트 재실행은 하지 않았으며 Test 문서에서 별도 정리한다.
 
 ## 8. 운영 및 모바일 배포 환경
 
@@ -236,7 +237,7 @@ AWS Lightsail Linux 서버에서 Caddy HTTPS 진입점과 동일 FastAPI backend
 
 CI 성공 → 승인된 Release Workflow → GHCR 이미지 및 digest → 별도 승인·대상/권한 검증 → API 교체 및 배포 후 확인. 기존 API와 DB·프로필 저장소·복구 기준을 보호한다. CI 성공이 자동 운영 배포 승인이라는 의미가 아니며, 서버 실제 배포 실행이나 운영 Migration은 본 문서의 명령으로 수행하지 않는다.
 
-기존 `Trend_Leader_CI_CD_Guide.md`는 11/23의 초기 CI-only 상태 문서이다. 최신 근거는 release 및 CD check Workflow와 CD 구현·실측 기록이다. 12/4 Auth/Reader cutover 완료 및 health/ready 확인, 익명 맞춤 조회 401. 12/5 CD-11 운영 준비 완료 이력. 12/6 사용자 APK 조회 확인은 전체 Android Acceptance와 구분한다. R20은 12/7 dev 통합되었으나 PR #154 Draft, 운영 전환 및 실제 공급은 별도 승인 대상이다. 마지막 확인 Timer disabled. 공급 관련 운영 명령은 본 가이드에 포함하지 않는다.
+기존 `Trend_Leader_CI_CD_Guide.md`는 11/23의 초기 CI-only 상태 문서이다. 최신 근거는 release 및 CD check Workflow와 CD 구현·실측 기록이다. 12/4 Auth/Reader cutover 완료 및 health/ready 확인, 익명 맞춤 조회 401. 12/5 CD-11 운영 준비 완료 이력. 12/6 사용자 APK 조회 확인은 전체 Android Acceptance와 구분한다. R20은 #153/#154 dev 통합되었다. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 마지막 확인 Timer disabled. 공급 관련 운영 명령은 본 가이드에 포함하지 않는다.
 
 모바일은 frontend/eas.json의 exhibition 프로필(내부 배포, preview 환경, Android APK)을 사용한다. 기존 프로젝트·패키지 ID·서명·승인된 HTTPS 주소·빌드 대상 SHA를 확인 후 별도 승인된 EAS Build를 수행한다. 설정 파일 존재만으로 자동 배포나 최종 빌드 성공을 단정하지 않는다.
 
