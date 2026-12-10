@@ -508,6 +508,12 @@ Draft HEAD `a69292394f76bb2b4828eae50bfb39e4c911f29b`의 [인수인계](https://
 
 12/9 R2/시연 데이터 후속: R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다. [12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 반입 당시 기존3건 유효 전제 총12건/6분야 각2 예상 및 전체 API readback 미확인으로 기록됨. 12/10 사용자 추가 직접 검증 보고(채팅; PR #156 기존 고정 인수인계 이후): 전체 API 12건 노출 및 설치 APK 맞춤 목록 표시 확인 완료. 시연 정보 품질 양호(사용자 정성 평가), 썸네일은 기본 카테고리 이미지 사용. WSL·Lightsail 스케줄러 동작과 기존 정보 등록·갱신 정상 확인, 검색 API 사용량 제한으로 중지했으며 트렌드 적합성이 낮은 정보는 APK 시연 노출에서 제외함. R20 기반·설정 구축과 신규 자동 공급 미실행은 구분하며 수동 반입9건을 자동 공급 실적으로 계산하지 않음. 원본 HTTP 전문·APK build·스케줄러 실행 로그·분야별 필터/원문 이동·전수 Acceptance는 별도 미확보임. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다. 핵심 제품 로직 및 기존 15개 코드 발췌는 변경하지 않는다.
 
+### 10.1 FINAL-DATA-06 최종 개발 동결 보완 (2026-12-10 KST)
+
+- [최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) 확인. 평가일 12/11, 제품 개발 및 콘텐츠 보강 종료, 기존 서버·APK·데이터 유지, Timer 비활성 유지. 추가 외부 공급 요청·재배포·기존 썸네일 UPDATE 금지. 신규 R20 자동 공급은 미실행이며 수동 검토 콘텐츠 반입과 분리함.
+- 12/10 추가 반입 전 읽기 전용 사전검사에서 DB trends/sources/maps 각12건 확인. 신규12건 계획과 기존12건 보존, 전체24건/분야별4는 예상치임. FINAL-DATA-06의 COMMITTED JSON·신규 ID·전체 API readback은 미확보. 사용자 설치 APK 화면에서 Godot/Python 신규 카드2개 표시 확인(공식 Godot 아이콘 및 CC BY 4.0 귀속, Python 카테고리 fallback). 추가 반입 도구의 격리 SQLite/대역 26/26 PASS는 인수인계 기록이며 제품 CI와 합산하지 않음. 미확보 증거는 산출물 제작 차단 조건 아님.
+- 고정 feature/dev `17594a40c535fec197746f87bb604ab183e491bb`의 실제 코드 15개 발췌(총330줄, 빈 줄 포함)를 재대조하여 줄 범위·공백까지 일치함을 확인. 설명용 8개 분류와 제품 코드/정책 변경 없음.
+
 ## 11. 결론
 
 실제 코드 발췌와 설계상 대안 비교를 연결했다. 8개 로직 분류 및 대안 비교는 설명이며 새 계약이 아니다. 사용자 기능의 인증·집합·페이지·노출 무결성과 공급의 적격 분류·독립 검증·최소권한·단건 저장·미확정 중단을 구분한 것이 핵심 성과이다. 공급량 부족 및 최종 APK Acceptance는 별도 검증 대상으로 남긴다. 기존 CI 증거를 재사용했으며 신규 시험, 외부 요청, 제품 코드·DB·운영 변경 및 PR 병합 없음.

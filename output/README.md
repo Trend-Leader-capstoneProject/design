@@ -106,6 +106,12 @@
 - PDF 문서 v1.1/템플릿 v1.2, A4 세로6/가로3 총9쪽, 원본 로고, 목차7항목/전용1쪽 및 실제 내부 링크 목적지 3/5/7/8/8/9/9, 원문 표68행 FNV-1a `716b2544` 일치, 기존 링크31개 순서/값 체크섬 `690298a2` 일치, 고유 외부 링크37개 실제 PDF 주석 확인, 25개 구현 Method+Path PDF 텍스트 확인, 페이지 밖 단어0. 전체 렌더 확인 후 전체/도메인 집계표 한 페이지 배치 및 재출력. 기존 누적 ZIP의 PDF6개/SQL1개 SHA256 일치 확인 후 동일 바이트 보존.
 - 등록 예정 `output/pdf/05_API_Implementation_Status.pdf` — 453327 bytes, SHA-256 `a77f361b0453d7883d96f07d538513b90db069dd406887580599702a644d31d2`. 채팅 제공 `05_Trend_Leader_API_구현_미구현_현황표.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06.zip`(PDF7개/SQL1개/SHA256SUMS). 로컬-연결 도구 간 PDF 바이트 전달 제약으로 바이너리 원격 등록 대기. 다음: 07 핵심 비즈니스 로직.
 
+### FR-04-B-2 / 07 — 핵심 비즈니스 로직 설명서 PDF (2026-12-10 KST)
+
+- [07 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/f4a45e968406bc51c5548c1f63448ad98f2413f0/output/03-backend/07_Core_Business_Logic_20261208.md) blob `560f4b4558ca5cfac3e27b71067a8825f84df5c9` 기반 명사형 편집본. feature/dev17594a4의 7개 원본 파일 줄 범위에 대한 15개 Python 발췌 재대조 15/15 일치, 총330줄(빈 줄 포함), 로컬 작업본 FNV-1a `08c64e2f` 일치. 기존 표18행 FNV-1a `e22facd5`, 근거 링크43개 FNV-1a `866c10dc` 일치. 기존 Mermaid 노드9/연결9를 Graphviz SVG로 변환하여 논리 연결 보존. 최종 개발 동결 보완만 원문 10.1절에 추가함. 제품 코드·정책 변경 없음.
+- PDF 문서 v1.1/템플릿 v1.2, 원본 T&L 로고, A4 세로18쪽, H2 목차11개/전용1쪽, 실제 내부 목적지 3/4/5/7/9/10/12/14/16/17/18. PDF 텍스트에서 공백 정규화 후 발췌15개 모두 각 단일 페이지에서 일치, 외부 링크44개 PDF 주석 확인, 페이지 밖 단어0, 코드 제외 일반 서술의 다. 종결0. 첫 출력19쪽에서 BL06 도식/링크/코드 분리 문제를 수정해 최종18쪽 전체 렌더 확인. 기존 누적 ZIP PDF7개·SQL1개 manifest SHA256 일치 및 동일 바이트 보존. 제품 재시험·운영 요청·DB/서버/APK 변경·PR 병합 없음.
+- 등록 예정 `output/pdf/07_Core_Business_Logic.pdf` — 499654 bytes, SHA-256 `f1ff5689d480d743d4a395ea68efb78a9dc7d57c2127d94355b559c3a222c763`. 채팅 제공 `07_Trend_Leader_핵심_비즈니스_로직.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07.zip`(PDF8개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기(로컬 파일 전달 경로 미확보). 다음: 08 화면 구현·미구현 현황표.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
