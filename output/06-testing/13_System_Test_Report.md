@@ -46,6 +46,10 @@
 | O06 | 실제 공급 다양성·품질 | 과거 목표 미달 | 12/3 WSL Explore 신규9/30; 12/6 비DEMO 조회3(2/6분야), Explore0; 12/9 수동 검토9건 반입 후 12/10 API 12건 노출 사용자 확인, 정보 품질 양호 정성 평가; 분야별 유효성 전수 미확인 |
 | O07 | 반복 공급·운영 안전성 | 부분 관측 | 이전 WSL 4 cycle 기록, R1-04 원장 보존 및 R1-05 ordinal2/예약4/slot disabled/pending 없음 확인; WSL·Lightsail 스케줄러 동작 사용자 확인, 검색 API 사용량 제한으로 중지; 무인 반복 전수 검증 미확인 |
 
+### 3.1 최종 동결 revision 및 공동 통합 기여 (2026-12-10)
+
+최신 dev 17594a4 및 열린 PR #150/#155/#156 유지. 10번의 15개 ID·시나리오·기존 증거 상태·관측 및 11-13_Integrated_Test_Report.md의 원문 표 4개 완전 일치 확인. [PR #105](https://github.com/Trend-Leader-capstoneProject/feature/pull/105), [PR #113](https://github.com/Trend-Leader-capstoneProject/feature/pull/113)의 계정·세션 공동 통합 기여를 U01/U02/U05~U07 관련 경로와 연결한다. 개인 단독 기여 및 최종 APK 전수 Acceptance로 확대하지 않는다. 동일 CI 3개 Job/3개 R20 smoke step 성공 재조회.
+
 ## 4. 최종 Acceptance 확인 항목
 
 다음은 최종 Acceptance 확인 계획 및 확보한 운영 관측이다. 과거 한정 PASS/실행 결과를 최종 전체 PASS로 승격하지 않는다. 기존 환경에서 확인한 동작은 유지하고 최신 변경의 영향 및 최종 설치 앱의 결과를 집중 검증한다.
@@ -84,6 +88,10 @@ R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직�
 
 수동 반입 보완을 과거 공급 목표 미달의 소급 PASS로 바꾸지 않는다. 최종 APK 전체 결과와 현재 품질 분모는 미확정이다.
 
+### 5.1 FINAL-DATA-06 최종 동결 및 실제 앱 표시 (2026-12-10)
+
+[최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): read-only preflight PASS, categories44/trends12/sources12/maps12, db_writes0. 기존 API 12건 사용자 보고와 별도 DB 관측이다. 신규12건/36 INSERT 승인 후 Godot 4.8 RC 3 공개(공식 아이콘 및 Andrea Calabró · CC BY 4.0 귀속), Python 3.15.3 공개(카테고리 fallback) 두 신규 카드 표시 확인. 최종 COMMITTED JSON·신규 ID·전체 API readback 미확보로 전체24건/6분야 각4는 예상치이다. FINAL-DATA-06 격리 SQLite/대역26 PASS는 별도 기록이며 제품 CI 및 실제 MariaDB smoke에 합산하지 않는다. U04/O06 부분 관측 보완이며 역사적 분류·최종 Acceptance 판정 상향 없음. 평가 12/11, 제품/APK/서버/기존 데이터 유지, Timer 비활성, 추가 공급·재배포·재반입 금지. 수동 반입을 신규 자동 공급 성공으로 계산하지 않는다.
+
 ## 6. 최종 품질·결과 증거 양식
 
 O06의 현재 기준은 2차 시연 유효 고유 비DEMO 6분야 각1(권장2), 기존30 목표는 별도 역사적 기준. Explore Q2+ 권장50%/Q3 권장1. 12/6 2/6분야·3개·Explore0는 당시 관측이며 현재 실시간 수치가 아니다. R20 Probe/Supply의 후보/저장/노출/중복/만료/권리 상태를 서로 다른 지표로 기록한다.
@@ -110,3 +118,7 @@ O06의 현재 기준은 2차 시연 유효 고유 비DEMO 6분야 각1(권장2),
 - [05 API 현황](../03-backend/05_API_구현_미구현_현황표_20261206.md), [08 화면 현황](../04-frontend/08_화면_구현_미구현_현황표_20261206.md), [09 API 연동](../04-frontend/09_API_연동_요청_응답_결과서_20261206.md), [02 아키텍처](../01-development-environment/architecture/02_Architecture_Description.md).
 
 기존 11/24 IGDB 단회 수직 통합 및 12/6 APK 조회를 보존하고, 이전 R17 HOLD·공급 목표 미달도 그대로 기록했다. 새 실행이나 실제 로그 전문 수집은 수행하지 않았다. 최종 R20/Android Acceptance 후 결과와 10번 정량 현황을 갱신하고, 11~13번 통합 제출용 PDF를 제작한다. 실제 운영 결과가 미완료여도 확인된 증거와 한계를 사실대로 제출할 수 있다.
+
+### 제출용 PDF 편집 기준 (2026-12-10)
+
+사용자 결정에 따른 개별 13번 PDF를 제작함. 원문의 과거 증거와 기술적 검증 기준·관측 결과 보존, 미래 Acceptance 실행 지시 및 환경별 실행 계획 열·빈 실행 기록 양식·남은 작업 절의 후속 계획은 제출용 PDF에서 제외함. 원문 4절은 검증 기준 및 최종 관측 결과 표로 편집하며 15개 ID 및 결과를 유지함(O03 '최종 시점 재확인 필요'를 '최종 시점 미확인'으로 표현만 변경). 기존 6절 실제 기록 표 보존. 원문 및 통합 Test Report는 역사적 교차 검증 자료로 유지함. 신규 시험·CI dispatch·운영 실행 없음.
