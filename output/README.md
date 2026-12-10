@@ -148,6 +148,13 @@
 - PDF 문서 v1.1/공통 템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로8/가로2 총10쪽, H2 목차9항목/전용1쪽 및 실제 목적지3/4/4/5/6/7/9/10/10, 고유 외부 링크22개, 페이지 밖 단어0, Poppler 전체 렌더 확인. 최초12쪽에서 불필요한 단독 문단 페이지를 줄여 10쪽으로 조정. 기존 누적 ZIP PDF13개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
 - 등록 예정 `output/pdf/16_Deployment_Guide.pdf` — 455817 bytes, SHA-256 `866995e2668d1e4ddf1e9883ab8c2b235f31755bd9df7d5bc63c9673b73aa37c`. 채팅 제공 `16_Trend_Leader_배포_가이드.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14-15-16.zip`(PDF14개/SQL1개/SHA256SUMS). FR-04-B-2 개별 산출물13/13 PDF 제작 완료(03 부록 포함 PDF14개), 바이너리 원격 등록 및 최종 제출 승인 대기. 새 CI/SSH/DB/EAS/공급/배포/rollback 실행, 제품 변경 및 PR 병합 없음. 다음: 사용자 결정에 따라 FR-04-B-3(11~13 통합 Test Report), 이후 최종 통합 검토.
 
+### FR-04-B-3-A / 11 — 단위 테스트 리포트 PDF (2026-12-10 KST)
+
+- 사용자 확정: FR-04-B-3에서 11·12·13번을 별도 PDF 3개로 제작(기존 통합 PDF 1개 계획 대체). 기존 11-13_Integrated_Test_Report.md는 교차 검증 자료로 그대로 보존하며 요구 산출물16종/03 부록 포함 최종 PDF17개 예정. 순서 11→12→13, 이후 최종 통합 검토.
+- [11 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/6309196f155291cbfa2dc5bd0cce396a1546f3d1/output/06-testing/11_Unit_Test_Report.md) blob `83747bd7c608b9b335b8bd9dcc6c27488ad62997` 로컬 Git blob 일치 확인. 명사형 PDF 작업본, 원문 3.1/6.1 보완만 추가. 두 표16행 FNV-1a `787b5b52`/`abb65c4d`, 통합 원문 두 표와 완전 일치. d5d3fb0→17594a4 변경26파일 중 대표 시험 경로3개 diff 재대조(분류/후보/예산), 최신 링크 추가 및 기존 근거 보존. CI #47988821396 정확 SHA, 3 Job 및 3 smoke step 성공 재조회. 3536 PASS/0 FAIL/1 SKIP은 단위·통합 혼합 집계이며 smoke 3개 및 과거 누적 수치 별도. 단위별 독립 수·skip 이유/경고 전수 원인 미확정 유지. 신규 시험·CI dispatch·운영 실행 없음.
+- PDF v1.1/템플릿 v1.2, A4 세로5/가로1 총6쪽, H2 목차6항목/전용1쪽(쪽 번호3/3/4/5/5/6), 기존 로그8줄·명령6줄 PDF 텍스트 공백 정규화 일치, 외부 링크38개 작업본과 PDF 주석 일치, 페이지 밖 단어0, 원본 로고 SHA256 일치, Poppler 전체 렌더 검토. 최초8쪽에서 표 열 폭·내부 여백/페이지 경계 조정으로 6쪽, 본문/표 글자 크기 및 페이지 여백 유지. 기존 ZIP PDF14개/SQL1개 manifest SHA256 일치 및 바이트 보존.
+- 등록 예정 `output/pdf/11_Unit_Test_Report.pdf` — 430669 bytes, SHA-256 `2f5e8d964ee4435614326045590e8b619289a2b982ae8676ca53d2f1a8e452d2`. 채팅 제공 `11_Trend_Leader_단위_테스트_리포트.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-11-14-15-16.zip`(PDF15개/SQL1개/SHA256SUMS). 전체 요구 산출물 PDF 14/16 완료, PDF 바이너리 원격 등록 및 최종 제출 승인 대기. 제품/운영 변경 및 PR 병합 없음. 다음: FR-04-B-3-B / 12 통합 테스트 결과서.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.

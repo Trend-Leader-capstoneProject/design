@@ -55,6 +55,16 @@ Time:        14.206 s
 | 계정·설정 | 화면 이동, 메뉴 정책, 테마 및 설정 | [AccountScreens](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/frontend/__test__/account/AccountScreens.test.tsx), [AccountNavigation](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/frontend/__test__/account/AccountNavigation.test.tsx), [SettingsScreens](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/frontend/__test__/settings/SettingsScreens.test.tsx) | Component/Navigation 계약 |
 | S0/S1 | Responses web-search 관련 격리 계약 | [S0](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/backend/tests/responses_web_search), [S1](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/backend/tests/responses_web_search_s1) | plugin autoload 차단, 별도 프로세스, 실제 운영 검색 성공과 구분 |
 
+### 3.1 최종 동결 revision의 회귀 시험 보완 (2026-12-10)
+
+기존 표의 11개 검증 영역 및 고정 revision 링크를 보존함. [이전 근거 revision → 최종 dev 비교](https://github.com/Trend-Leader-capstoneProject/feature/compare/d5d3fb0b6d936740f7ee767e5ee49205698f931c...17594a40c535fec197746f87bb604ab183e491bb)에서 26개 변경 파일 중 기존 표의 시험 경로 3개 변경 확인. 아래는 실제 변경 diff의 대표 회귀 검증 내용이며 별도 실행 건수 아님.
+
+- [Contextual V2 최신 시험](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/backend/tests/trend_collection/test_interest_contextual_v2.py): 유형 띄어쓰기 정규화 및 정확 카탈로그 일치·충돌 방어.
+- [Candidate V2 최신 시험](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/backend/tests/trend_collection/test_interest_candidate_v2.py): 명백한 연결 키워드 분류 충돌 시 K1 후보 차단 및 모호 문맥에 충돌이 가려지는 반례 검증.
+- [Budget ledger 최신 시험](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/backend/tests/trend_collection/test_r20_supply_budget.py): 확정 EMPTY 이후 새 승인 Probe 조건, 기존 원장·선예약 보존, cooldown 및 예산 소진 차단.
+
+최신 CI Job 3개 및 R20 smoke 3개 step 성공 재조회. 이들 시험의 개별 node 결과·단위 전수 개수는 별도 미확보임.
+
 ## 4. R20 개발 중 시험 이력 (현재 집계에 더하지 않음)
 
 [현재 작업 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md)의 당시 실행 기록: A1 신규 38 PASS(TrendingLead Stub), A2 누적 76 PASS(Stub), A3 누적 96 PASS(일부 계약 대체/핵심 함수 추출), B 누적 116 PASS(실제 Parser/Normalizer, 외부 호출 없음), C 누적 147 PASS(합성 Client), C/D 누적 174 PASS(합성 역할 및 저장 callback, 임시 파일). 이 수치는 이전 revision의 단계별 누적 결과이므로 합산하지 않으며 현재 단위 시험의 정확한 총수로 사용하지 않는다.
@@ -84,3 +94,9 @@ S0/S1 명령/환경은 workflow 원본과 [01 개발 환경 가이드](../01-dev
 - 현재 skip 원인 및 경고 상세를 개별 테스트 로그로 추가 확인한다. 코드/테스트를 이번 산출물 작성 목적으로 변경하지 않는다.
 - R20 실제 운영 전환·Probe 증거는 13 시스템 테스트에서 별도 반영하며 신규 공급 및 최종 APK 검증은 남아 있다. 새 CI run을 얻으면 이전 run과 누적하지 않고 기준 SHA/실행 결과를 갱신한다.
 - 결론: 최신 dev의 자동 회귀·격리 테스트 성공 증거와 대표 단위 시험 범위를 확보했다. 단위 테스트 전수 분리 수치와 요구사항 커버리지 미확정 상태를 명시한 검토용 결과서이다.
+
+### 6.1 분리 제작 및 최종 동결 기준 (2026-12-10)
+
+사용자 결정에 따라 산출물 11·12·13을 별도 PDF로 제작하며 [기존 통합 Test Report](11-13_Integrated_Test_Report.md)는 교차 검증 자료로 보존함. 기존 집계표 5행과 대표 시험표 11행이 통합 원문과 동일함을 확인함. 3,536 PASS는 동일 CI의 혼합 집계이며 세 문서 간 합산하지 않음.
+
+[최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합) 기준 제품·APK·서버·기존 데이터 유지, 추가 공급·재배포 금지. 수동 시연 콘텐츠 보강은 별도 격리 검증 및 실제 관측으로 12·13번에서 구분함. 이번 작업에서 테스트 재실행·CI dispatch·코드 변경 없음. 미확보 단위별 결과/경고 전수 원인/최종 APK 검증은 기존 한계로 보존하며 제출 준비의 차단 조건으로 삼지 않음.
