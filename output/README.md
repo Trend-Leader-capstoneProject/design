@@ -130,6 +130,12 @@
 - PDF 문서 v1.1/템플릿 v1.2, 원본 로고, A4 세로7/가로3 총10쪽, H2 목차7항목/전용1쪽 및 실제 목적지3/3/4/5/8/10/10, 외부 링크21개 작업본과 PDF 주석 일치, 페이지 밖 단어0, Poppler 전체 렌더 확인. 기존 누적 ZIP PDF10개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
 - 등록 예정 `output/pdf/10_System_Integration_Status.pdf` — 444833 bytes, SHA-256 `6f09c261476d7e1b3e3612a5ff93a791a466ceb851e1d9a233354c1f6be8222a`. 채팅 제공 `10_Trend_Leader_시스템_통합_진행_현황.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10.zip`(PDF11개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 신규 테스트/API/DB/공급/운영/제품 변경 및 PR 병합 없음. 다음: 14 버그·이슈 리포트.
 
+### FR-04-B-2 / 14 — 버그·이슈 리포트 PDF (2026-12-10 KST)
+
+- [14 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/4f7d9208c223d595388a5797cf78200f10fda9f1/output/07-debugging/14_Bug_Issue_Report_20261208.md) blob `5eed381c664ed646959ac1b67b0a71d4d4cbd267` 기반 명사형 편집본. I01~I13 사례별 재현/원인/수정/검증/한계 및 원래 집계 유지(해결7/방어 검증3/보류1/개선·검증 중1/상태 복구·원인 미확정1). 기존 표19행 FNV-1a `7b557d66`/`6ec7b0b2` 일치. 원문 I11 보완 및 3.1/4절 동결 기록만 추가. 원문의 7개 CI 실행 상태 재조회 성공5/실패2 일치. 팀원 PR #105/#113 계정·세션 공동 통합 기여, FINAL-DATA-06 실측12/예상24/신규 카드2 분리. I10/I11/I13 상향 판정 없음; I11 추가 개선은 동결로 중단. 신규 재현·시험 실행 및 운영 변경 없음.
+- PDF 문서 v1.1/템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로10쪽, 목차4항목/전용1쪽 및 실제 목적지3/4/9/10, 13개 사례 설명 단일 페이지 내 배치, PDF 고유 외부 링크45개, 페이지 밖 단어0, Poppler 전체 렌더 확인. 최초 12쪽에서 사례 단위 자동 배치로 불필요한 여백 감소. 이전 누적 ZIP PDF11개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
+- 등록 예정 `output/pdf/14_Bug_Issue_Report.pdf` — 456909 bytes, SHA-256 `9a71799ff1845068bfadec6563e2e6d903203fc0cfddc0f32084195abb60e216`. 채팅 제공 `14_Trend_Leader_버그_이슈_리포트.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14.zip`(PDF12개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 제품/DB/서버 변경 및 PR 병합 없음. 다음: 15 CI/CD 구성 문서.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
