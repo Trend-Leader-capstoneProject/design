@@ -82,6 +82,18 @@
 - 문서 v1.1, PDF 템플릿 v1.2, A4 세로10/가로2 총12쪽. 원본 로고, 목차 10항목/1쪽 및 실제 링크 목적지 3/3/5/7/8/9/10/11/11/12 확인. 전체 API 인벤토리25개 및 표107행(헤더/구분선 포함), JSON7·PowerShell1 블록과 기존 링크45건(고유41개)의 편집본 원문 일치 검증. 12/10 사용자 직접 확인 결과(API 12건 노출, 설치 APK 맞춤 목록) 추가, 총 고유 외부 링크42개 PDF 반영 확인. 실행 중인 OpenAPI export·25개 API 전수 호출·제품 코드 변경은 미수행. 처음 출력에서 login_id 정규식이 Pandoc 각주로 변환되어 코드 서식으로 보호하고 PowerShell 안내/코드 분리 수정, 전체 재렌더 및 PDF 텍스트 대조 완료.
 - 등록 예정 `output/pdf/06_API_Specification.pdf` — 426355 bytes, SHA-256 `8be19557de42f2439692e38fd5620570599574e6dd642ac97a7826a751130432`. 채팅 제공 `06_Trend_Leader_API명세서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-06.zip` (01/02/06 동일 바이트 및 SHA256SUMS). 로컬-연결 도구 간 바이너리 전달 제한으로 PDF 원격 등록 미완료. 다음: 03 Git Repository 및 협업 관리 PDF.
 
+### FINAL-DATA-06 개발 동결 및 산출물 작업 재개 (2026-12-10 KST)
+
+- [최종 인수인계 PR #156 고정 revision](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) 확인. 평가일 12/11, 제품 개발/콘텐츠 보강 종료, feature/dev17594a4 및 기존 제품·서버·APK·데이터 유지, Timer 비활성, 추가 외부 요청·재배포·기존 썸네일 UPDATE 금지. 추가 반입 전 DB12 실측, 24건/6분야 각4는 예상, Godot/Python 신규 카드2개 실기기 표시 확인, COMMITTED JSON·신규 ID·전체 API readback 미확보. 제출 작업의 차단 조건 아님. FR-03-B/C 및 이후 08·09·10·13·통합 Test Report·16번/PPT에서 확보된 증거 범위 내 반영. 기존 01/02/06 PDF 실물 SHA256 및 페이지 10/6/12 일치, 중복 제작/수정 없음.
+
+### FR-04-B-2 / 03 — Git Repository 및 협업 관리 PDF와 증거 부록 (2026-12-10 KST)
+
+- [03 본문](01-development-environment/03_Git_Repository_Collaboration_20261208.md) 개발 동결 보완 및 [12/10 최신 PR/ref 부록](01-development-environment/03_PR_Branch_History_20261210.md) 신규 등록. 기존 12/8 154개/39refs 원본 부록 보존. 최신 PR155(150 merged/2 closed without merge/3 open), refs40, Head87(존재33/부재54), 현재 refs 중 PR Head 이력 미발견7. 전체 제목·생성일·head/base·상태·SHA 원격 목록 기반, 155개 PR 및 40 refs의 PDF 작업 데이터 대조용 FNV-1a 체크섬 일치. 원래 Mermaid의 논리 연결을 벡터 도식으로 표현. PDF에는 SHA 앞7자리, Markdown 최신 부록에는 전체 SHA. 기존 3종 PDF를 보존한 누적 패키지 제공.
+- 본문 PDF 7쪽(A4 세로), 7개 목차 대상/고유 외부 링크54개. 증거 부록 PDF 14쪽(A4 세로2/가로12), 3개 목차 대상/고유 외부 링크158개(PR155개 모두 포함), 원격 SHA 앞7자리 및 모든 PR ref 이름 PDF 텍스트 확인. 첫 부록 16쪽에서 여백 과다/마지막 행 분리 개선 후 재렌더. 페이지 밖 텍스트 검사 0건. 템플릿 v1.2·원본 로고·명사형 문체 유지. 공개 PR 제목은 원문 표기 보존.
+- 등록 예정 `output/pdf/03_Git_Repository_Collaboration.pdf` — 394245 bytes, SHA-256 `e7930174a7c406727d7944d3e41ae9f285fed812fbe17b334afdda8a505b3757`.
+- 등록 예정 `output/pdf/03_PR_Branch_History.pdf` — 447705 bytes, SHA-256 `f18190728ab22bb51f8b7484eb88659f07b43c52bd6aa35e93ad86c1a3422661`.
+- 채팅 제공 `03_Trend_Leader_Git_Repository_Collaboration.pdf`, `03_Trend_Leader_PR_Branch_History.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-06.zip`(5 PDF 및 SHA256SUMS, 기존 3종 바이트 일치). 로컬 GitHub DNS 제한 지속 및 바이너리 전달 경로 미확보로 PDF 원격 등록 대기. 신규 제품·운영 실행·PR merge 없음. 다음: 04 DB 스키마 DDL PDF.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.

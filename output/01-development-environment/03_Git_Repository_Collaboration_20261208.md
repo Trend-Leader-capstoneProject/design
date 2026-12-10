@@ -1,6 +1,7 @@
 # Trend Leader — 03 Git Repository 및 협업 관리
 
-> v1.0 검토용 | 2026-12-08 KST | feature/dev `17594a40c535fec197746f87bb604ab183e491bb`
+> v1.0 역사적 본문 | 2026-12-08 KST | feature/dev `17594a40c535fec197746f87bb604ab183e491bb`
+> 2026-12-10 KST v1.1 제출용 보완: 아래 기존 통계는 12/8 역사적 스냅샷이며 최신 동결 시점은 2절 보완 및 7절 인수인계를 우선함. [12/10 PR·브랜치 이력 부록](03_PR_Branch_History_20261210.md).
 > [PR·브랜치 이력 부록](03_PR_Branch_History_20261208.md) · [01 개발환경](01_Development_Environment_Guide_20261208.md) · [15 CI/CD](../08-ci-cd/15_CI_CD_Pipeline_20261208.md)
 
 ## 1. 저장소 역할
@@ -30,7 +31,11 @@ GitHub REST API의 feature pulls(state=all, created asc, per_page=100, page1=100
 
 54개는 PR의 head.ref와 현재 refs 비교 결과이며 실제 삭제 이벤트의 수가 아니다. 이름 재사용/rename, PR 없는 삭제, 강제 history 변경, 로컬 미push 작업은 확인 범위 밖. 브랜치 ref가 없어도 PR metadata, 변경 diff, merge_commit_sha 및 도달 가능한 commit은 남을 수 있다. 모든 과거 commit이 영구 보존되거나 삭제 ref를 복구할 수 있다는 보장은 하지 않는다. 현재 브랜치 복원이나 삭제는 필요 없다. [전체 PR](https://github.com/Trend-Leader-capstoneProject/feature/pulls?q=is%3Apr) · [현재 브랜치](https://github.com/Trend-Leader-capstoneProject/feature/branches).
 
-### 월별 생성 PR (KST 생성일 기준)
+### 12/10 개발 동결 시점 최신 스냅샷
+
+GitHub REST API 재조회 pulls 100+55 및 branches40. 155개 고유 PR, merged150(96.8%), 미병합 종료2, open3(#150 draft/HOLD, #155 open, #156 draft/open). head 고유87, 현재 존재33/부재54, 현재 branch 중 PR Head 이력 미발견7. 12/8 대비 문서 PR #156 하나와 원격 브랜치 하나가 추가됐으며 제품 병합 수는 불변임. 월별 12월13개(기존12), 총155개. 대상 dev83개(병합79), 나머지 base별 수치 불변. main `6ddecf3`, dev `17594a4` protected=true. 전체 155개의 opener는 한 GitHub 계정으로 확인됐으며 개인 기여량과 동일시하지 않음. [최신 전체 PR/ref 스냅샷](03_PR_Branch_History_20261210.md).
+
+### 월별 생성 PR (KST 생성일 기준, 12/8 스냅샷)
 
 | 월 | PR 수 |
 | --- | ---: |
@@ -43,7 +48,7 @@ GitHub REST API의 feature pulls(state=all, created asc, per_page=100, page1=100
 | 2026-12 | 12 |
 | 합계 | 154 |
 
-### 대상 브랜치별 실제 PR
+### 대상 브랜치별 실제 PR (12/8 스냅샷)
 
 | base | 전체 | merged |
 | --- | ---: | ---: |
@@ -90,7 +95,7 @@ flowchart LR
 | 11월 중순 | [#102](https://github.com/Trend-Leader-capstoneProject/feature/pull/102)·[#103](https://github.com/Trend-Leader-capstoneProject/feature/pull/103) 잘못된 변경 복구, [#105](https://github.com/Trend-Leader-capstoneProject/feature/pull/105)·[#113](https://github.com/Trend-Leader-capstoneProject/feature/pull/113) 계정 및 MVP 통합, [#123](https://github.com/Trend-Leader-capstoneProject/feature/pull/123) 앱 안정화·설정 |
 | 11월 하순 | [#126](https://github.com/Trend-Leader-capstoneProject/feature/pull/126)~[#136](https://github.com/Trend-Leader-capstoneProject/feature/pull/136) 수집/검증/Writer 및 실행 통제, [#137](https://github.com/Trend-Leader-capstoneProject/feature/pull/137) IGDB, [#140](https://github.com/Trend-Leader-capstoneProject/feature/pull/140) SearchApi, [#141](https://github.com/Trend-Leader-capstoneProject/feature/pull/141) CI, [#142](https://github.com/Trend-Leader-capstoneProject/feature/pull/142)·[#143](https://github.com/Trend-Leader-capstoneProject/feature/pull/143) 시연 통합 |
 | 12월 | [#144](https://github.com/Trend-Leader-capstoneProject/feature/pull/144)~[#148](https://github.com/Trend-Leader-capstoneProject/feature/pull/148) 반자동 CD 및 운영 증거, [#149](https://github.com/Trend-Leader-capstoneProject/feature/pull/149) OTel 호환성, [#153](https://github.com/Trend-Leader-capstoneProject/feature/pull/153)·[#154](https://github.com/Trend-Leader-capstoneProject/feature/pull/154) R20/R1 통합 |
-| 현재 | [#150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150) draft / [#155](https://github.com/Trend-Leader-capstoneProject/feature/pull/155) README open (dev 미통합) |
+| 12/8 당시 | [#150](https://github.com/Trend-Leader-capstoneProject/feature/pull/150) draft / [#155](https://github.com/Trend-Leader-capstoneProject/feature/pull/155) README open (dev 미통합) |
 
 PR 제목/변경 기록은 해당 작업 이력의 증거이지 모든 과거 기능·운영 시험의 최종 성공 보장은 아니다. 실제 최신 검증은 11~16번 문서 및 Current Work 참조.
 
@@ -111,6 +116,8 @@ PR 제목/변경 기록은 해당 작업 이력의 증거이지 모든 과거 �
 2026-11-14 [#102](https://github.com/Trend-Leader-capstoneProject/feature/pull/102) Revert PR merge `7eb81a1e6e723dda2cc00d7638be5ce563f77e7a` → [#103](https://github.com/Trend-Leader-capstoneProject/feature/pull/103) 정상 B-2 preflight PR merge `0a731da4b38f8be808400711ec635982cea3a76c`. 두 PR의 merged_at은 각각 14:03:28 / 14:06:02 KST. 원격에 두 head 이름이 현재 없지만 PR과 merge identity가 보존되어 있다. 잘못된 변경을 삭제/force push로 숨기는 대신 Revert 후 검토된 변경을 통합한 실제 사례. 상세 사고 발생 원인 및 이후 예방 정책은 14번에서 별도 검토한다.
 
 ## 7. 제출 및 검증 범위
+
+**12/10 FINAL-DATA-06 최종 동결 인수인계:** [PR #156 고정 revision](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) 확인. 평가일 12/11, 제품 개발 및 콘텐츠 보강 종료, 제품 dev `17594a4` 및 기존 서버/APK/데이터 유지, Timer 비활성 유지, 추가 외부 공급 요청/재배포/기존 썸네일 UPDATE 금지. PR #150/#155/#156의 통합은 별도 결정이며 동결이 병합 승인을 뜻하지 않음. 반입 전 DB12건 실측, 신규 12건 계획 및 Godot/Python 신규 카드2개 표시 증거를 구분함. COMMITTED JSON·신규 ID·전체 API readback 미제공으로 24건/분야별4는 예상치임. 미확보 증거는 제출 작업 차단 조건이 아님. 최신 전체 스냅샷은 별도 부록에 보존하고 12/8 부록은 덮어쓰지 않음.
 
 코드 제출은 feature 저장소 링크, 설계/산출물은 design 저장소 링크, 이 문서와 [PR 이력 부록](03_PR_Branch_History_20261208.md)을 함께 제공한다. 부록은 실제 조회된 154개 PR의 상태·생성일·head/base·현재 ref 존재·merge SHA 및 54개 과거 branch 이름의 PR 연결을 포함한다. 현재 39개 branch ref도 별도 기재한다.
 
