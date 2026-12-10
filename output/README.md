@@ -212,6 +212,32 @@
 | 15_CI_CD_Pipeline.pdf | `49c09ba7b6e09db598988a2dce6efd62b1cc45115372c9b89fdfda2896137c14` |
 | 16_Deployment_Guide.pdf | `958c472ea5e83a05b4615abaa0165f2a9f83b5147fa3253628fd7b77a1c969a2` |
 
+### 최종 PDF 서체 및 중첩 교정 (2026-12-10 KST)
+
+- 사용자 요청 범위에 따라 기존 Final Review PDF17개/165쪽의 문자 중첩 및 삽입 텍스트 서체만 전수 검사·교정. 01번 p10의 활/검, 07번 p18의 신 등 중복 3글자는 기존 PDF 텍스트 명령 자체를 제거. 삽입 텍스트 78개 run을 Noto Sans CJK KR 원본 글리프 기반 임베딩 Regular/Bold로 통일. 기존 도식/코드 서체 의도 유지. 15개 PDF/42쪽 변경, 나머지123쪽 기존 픽셀 일치, 2개 PDF 및 SQL 원본 바이트 보존. 전체 비공백 문자 집계는 중복3개 제외 동일, 링크1635개 원래 속성 및 목적지 일치. 동일 baseline의 중첩 후보 검사0, 수정42쪽 Poppler 렌더 성공/경고0. 하단은 원래 학기 정보와 페이지 번호만 유지하고 수정 이력 문구0. 본문 수치·판정·목차·페이지 구성 변경 없음.
+- 최신 채팅 제공 `Trend_Leader_최종_제출용_산출물.zip` — 9,561,893 bytes, SHA-256 `14099b30df541717687ac3d86ad93457d63e2d24a3a8543a97323170cd140504`. PDF17개/165쪽·SQL1개·SHA256SUMS, 18개 payload SHA 검증 및 ZIP CRC PASS. 직전 Final Review 패키지의 바이너리 해시를 아래 값으로 대체함. 원문 변경 없음, PDF 바이너리 원격 등록 및 최종 제출 승인 대기.
+- 재조회 시 feature/dev c160677e5c7d6f65e5f7033b8e3479ce3e79425a, 기존 17594a4 대비 README.md 및 docs/prompt/Trend_Leader_Current_Work.md만 변경. #155/#156 병합 및 #150 미병합 종료, 열린 PR0 확인. 이번 서체 교정 범위에서 기존 PDF의 검증 기준 시점/PR 역사적 기록은 유지함. 제품 코드/운영 변경 및 PR 병합을 이번 작업에서 수행하지 않음.
+
+| output/pdf 파일 | 최신 SHA-256 |
+| --- | --- |
+| 01_Development_Environment_Guide.pdf | `b3db118a529ba4862f9186540bb08ef21bb69f7d1e19af5564f9e6124530abb8` |
+| 02_System_Architecture.pdf | `6e4d02b20dc03e2e7f48e47444eff7da114dad3bf1bf18da34eae477a869e195` |
+| 03_Git_Repository_Collaboration.pdf | `782febf979917150a4f83e77306fcf0d95cf00469892e1490f141fe56fe8dd2c` |
+| 03_PR_Branch_History.pdf | `f18190728ab22bb51f8b7484eb88659f07b43c52bd6aa35e93ad86c1a3422661` |
+| 04_DB_Schema_DDL.pdf | `6af1bacd9384fa04c37654575bde6e8a30a5048d1f90f203bf175bbff1f882af` |
+| 05_API_Implementation_Status.pdf | `0a713ad7c61fcc7d3868e2f63ff87ac25ae7ebe5af400f8d268b1f92ba43c7cf` |
+| 06_API_Specification.pdf | `e90aad23168fcfe6d41c06068f3146a6558e0be00dd3b5ba7523a2221a1de0de` |
+| 07_Core_Business_Logic.pdf | `63062dc9dbf5d1f8c982b84c3d9b8bc222cb3b9a5d48d886a93523a341e67c06` |
+| 08_Screen_Implementation_Status.pdf | `17c752060c8358174cfd64c60d9073449475af1182dabce89a6acc335353a3d5` |
+| 09_API_Integration_Results.pdf | `3c9190c9d07b549de8b393f8893c3afc3b4b776e2ba5c4102e29bfd183ff96ed` |
+| 10_System_Integration_Status.pdf | `1f42c0f4eb5d3106af7215fad2b42d66ed54b7e56785403496272c6ff3f506a9` |
+| 11_Unit_Test_Report.pdf | `1d3874d68ef28d1ffbf0018908b8d36a85383e6b70ea303f732bbf9ac73089fe` |
+| 12_Integration_Test_Report.pdf | `351f9aba1b3491357077f06a4f4feec1b2b8a9b8972d365c463948d04e15ff95` |
+| 13_System_Test_Report.pdf | `0ef6b3f667ca48ba40294fde15c0236ceb14c96ea0b9d8911e6c684e4f1555c6` |
+| 14_Bug_Issue_Report.pdf | `2b20def6ed2f37666f02eccb0df2230e1831bc4329bba9fd467fee4fa9def842` |
+| 15_CI_CD_Pipeline.pdf | `ef2fd7c51d5ab2b5df23375b4aeb6b69a245e35667848a532dc5ed99a0c3056b` |
+| 16_Deployment_Guide.pdf | `cc4e11d9e01fa3a213ccb89bbcadb80f4cddbfc88f9b040abf0ff89ff3eeb771` |
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
