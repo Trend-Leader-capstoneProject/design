@@ -50,8 +50,14 @@
 ### FR-04-B-1 — 공통 PDF 출력 규격 및 최신 운영 증거 (2026-12-10 KST)
 
 - [공통 PDF 출력 규격 v1.0](_templates/PDF_Export_Standard.md): A4 세로/가로 혼합, 한국어 기술 보고서 디자인, 자동 목차/링크/페이지 번호, 6페이지 시안 실제 렌더 및 PDF 텍스트 확인. CSS/변환 도구 ZIP과 시안 PDF는 채팅 제공(저장소 바이너리 미반영). 최종 산출물 PDF 제작은 다음 단계.
-- [12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 기존 3건이 유효·조회 가능하다는 전제에서 총12건/6분야 각2 예상이며 전체 DB/API/APK readback 및 6분야 검증은 미확인. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다.
+- [12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 반입 당시 기존3건 유효 전제 총12건/6분야 각2 예상 및 전체 API readback 미확인으로 기록됨. 12/10 사용자 추가 직접 검증 보고(채팅; PR #156 기존 고정 인수인계 이후): 전체 API 12건 노출 및 설치 APK 맞춤 목록 표시 확인 완료. 시연 정보 품질 양호(사용자 정성 평가), 썸네일은 기본 카테고리 이미지 사용. WSL·Lightsail 스케줄러 동작과 기존 정보 등록·갱신 정상 확인, 검색 API 사용량 제한으로 중지했으며 트렌드 적합성이 낮은 정보는 APK 시연 노출에서 제외함. R20 기반·설정 구축과 신규 자동 공급 미실행은 구분하며 수동 반입9건을 자동 공급 실적으로 계산하지 않음. 원본 HTTP 전문·APK build·스케줄러 실행 로그·분야별 필터/원문 이동·전수 Acceptance는 별도 미확보임. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다.
 - R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다. 09·10·13·통합 Test Report·07·14·16번에 후속 증거 반영. 15개 기존 증거 분류와 3536 CI PASS 유지; U04/O06 최신 결과 부분 관측, O05 자동 공급 미실행·BLOCKED 유지. 별도 local 21/7 PASS는 CI 합계와 분리. FR-03-B 현재 확보 증거 반영, 최종 데이터 품질/전체 APK 미확정. 제품 코드/운영/DB 변경 및 PR merge 없음.
+
+### FR-04-B-1 보완 — 원본 로고 및 12/10 추가 사용자 검증
+
+- [PDF 규격 v1.1](_templates/PDF_Export_Standard.md): 사용자 원본 T&L 로고 표지/본문 헤더 삽입, 명사형 종결 규칙, 6페이지 렌더 검증. ZIP/PDF 채팅 제공.
+- 12/10 사용자 추가 직접 검증 보고(채팅; PR #156 기존 고정 인수인계 이후): 전체 API 12건 노출 및 설치 APK 맞춤 목록 표시 확인 완료. 시연 정보 품질 양호(사용자 정성 평가), 썸네일은 기본 카테고리 이미지 사용. WSL·Lightsail 스케줄러 동작과 기존 정보 등록·갱신 정상 확인, 검색 API 사용량 제한으로 중지했으며 트렌드 적합성이 낮은 정보는 APK 시연 노출에서 제외함. R20 기반·설정 구축과 신규 자동 공급 미실행은 구분하며 수동 반입9건을 자동 공급 실적으로 계산하지 않음. 원본 HTTP 전문·APK build·스케줄러 실행 로그·분야별 필터/원문 이동·전수 Acceptance는 별도 미확보임.
+- 10·13·통합 Test Report v0.3과 09·07·14·16번 후속 증거 갱신. 15개 역사적 증거 분류 및 CI 3536 PASS 유지. 신규 실행·운영 변경·PR 병합 없음.
 
 ## 관리 기준
 

@@ -49,7 +49,7 @@ flowchart LR
 | U01 | 가입 및 최초 관심사 | 서비스 구현 대응 | 부분 관측 | OBS-03, 11/14 Expo Go 가입·최초 관심사 사용자 보고 |
 | U02 | 로그인·세션 복원 | 서비스 구현 대응 | 부분 관측 | OBS-03, 로그인·재시작 복원·오프라인 안내 보고 |
 | U03 | 공개 전체 목록 탐색 | 서비스 구현 대응 | 과거 한정 PASS | OBS-01, 10/5 Demo 25개 20→5, HIDDEN 제외·필터·원문 링크; 12/6 APK 조회만 확인 |
-| U04 | 맞춤 목록 및 관심사 변경 | 서비스 구현 대응 | 과거 한정 PASS | OBS-02, 10/15 PUT 200→GET 200 및 변경 목록 자동 표시; 12/9 수동 검토 카드 일부 표시 관측, 최종 전체 미확인 |
+| U04 | 맞춤 목록 및 관심사 변경 | 서비스 구현 대응 | 과거 한정 PASS | OBS-02, 10/15 PUT 200→GET 200 및 변경 목록 자동 표시; 12/10 설치 APK 맞춤 목록 표시 사용자 확인 완료; 전체 관심사 변경 흐름 미확인 |
 | U05 | 프로필 관리 | 서비스 구현 대응 | 부분 관측 | OBS-03, 닉네임·사진 변경/복구·유지 보고 |
 | U06 | 비밀번호 변경·로그아웃 | 서비스 구현 대응 | 부분 관측 | OBS-03, 변경 후 현재 로그인 유지·재로그인·양쪽 로그아웃 보고 |
 | U07 | 회원 탈퇴 및 재가입 | 서비스 구현 대응 | 부분 관측 | OBS-03, 테스트 계정 탈퇴 보고; 동일 흐름 재가입/로그인 거부 미확인 |
@@ -59,8 +59,8 @@ flowchart LR
 | O03 | R20 운영 전환 적격성 | 실제 운영 전환 및 Runtime 갱신 확인 | 과거 한정 PASS | 12/7 OPS-03/05/06/07 운영 사전검사·Runtime·권한 전환·발급 완료; 12/8 R1-04 보호 상태 4/4 PASS, Runtime 17594a4 |
 | O04 | R20 비게시 Probe | 실제 비게시 실행 2회 관측 | 실행 완료·적격 미달 | 12/8 ordinal1 raw149/selected0 EMPTY/HOLD; 12/9 14:05 ordinal2 raw176/selected0 EMPTY, Collector1/Writer0/DML0, 보호 검사3/3 PASS; 신규 공급 적격성 미달 |
 | O05 | R20 실제 공급→API→APK | R20 코드/격리 검증, 운영 미완 | 운영 미실행 | 독립 Writer 및 Transaction/전환 smoke PASS; 실제 R20 supply 없음 |
-| O06 | 실제 공급 다양성·품질 | 실제 데이터 결과 목표 | 과거 목표 미달 | 12/3 WSL Explore 신규9/30; 12/6 비DEMO 조회3(2/6분야), Explore0; 12/9 수동 검토 9건 반입 완료, 전체 노출·6분야 미확인 |
-| O07 | 반복 공급·운영 안전성 | 보호 상태 실측, 무인 반복 미완 | 부분 관측 | 이전 WSL 4 cycle 기록, R1-04 원장 보존 및 R1-05 ordinal2/예약4/slot disabled/pending 없음 확인; 무인 Scheduler 미검증, Timer disabled |
+| O06 | 실제 공급 다양성·품질 | 실제 데이터 결과 목표 | 과거 목표 미달 | 12/3 WSL Explore 신규9/30; 12/6 비DEMO 조회3(2/6분야), Explore0; 12/9 수동 검토9건 반입 후 12/10 API 12건 노출 사용자 확인, 정보 품질 양호 정성 평가; 분야별 유효성 전수 미확인 |
+| O07 | 반복 공급·운영 안전성 | 보호 상태 실측, 무인 반복 미완 | 부분 관측 | 이전 WSL 4 cycle 기록, R1-04 원장 보존 및 R1-05 ordinal2/예약4/slot disabled/pending 없음 확인; WSL·Lightsail 스케줄러 동작 사용자 확인, 검색 API 사용량 제한으로 중지; 무인 반복 전수 검증 미확인 |
 
 H/P/A/N/F 및 실행 완료·적격 미달 상태는 역사적 증거의 수준이며 최종 판정 PASS/FAIL/BLOCKED/NOT_RUN과 구분한다. O02는 이미 확인한 과거 공급 경로를 보존하는 항목으로 R20 완료 조건의 대체재가 아니다.
 
@@ -78,7 +78,7 @@ H/P/A/N/F 및 실행 완료·적격 미달 상태는 역사적 증거의 수준�
 
 기존 30건 목표와 2차 시연 유효 고유 비DEMO 6분야 각1(권장2) 기준을 구분한다. Explore Q2+ 권장50%/Q3 권장1은 필수 합격 기준이 아니다. 5 Root R20 단독으로 6분야 달성을 보장하지 않는다. Demo나 만료 시간 연장으로 목표를 충족한 것으로 계산하지 않는다.
 
-[12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 기존 3건이 유효·조회 가능하다는 전제에서 총12건/6분야 각2 예상이며 전체 DB/API/APK readback 및 6분야 검증은 미확인. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다.
+[12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 반입 당시 기존3건 유효 전제 총12건/6분야 각2 예상 및 전체 API readback 미확인으로 기록됨. 12/10 사용자 추가 직접 검증 보고(채팅; PR #156 기존 고정 인수인계 이후): 전체 API 12건 노출 및 설치 APK 맞춤 목록 표시 확인 완료. 시연 정보 품질 양호(사용자 정성 평가), 썸네일은 기본 카테고리 이미지 사용. WSL·Lightsail 스케줄러 동작과 기존 정보 등록·갱신 정상 확인, 검색 API 사용량 제한으로 중지했으며 트렌드 적합성이 낮은 정보는 APK 시연 노출에서 제외함. R20 기반·설정 구축과 신규 자동 공급 미실행은 구분하며 수동 반입9건을 자동 공급 실적으로 계산하지 않음. 원본 HTTP 전문·APK build·스케줄러 실행 로그·분야별 필터/원문 이동·전수 Acceptance는 별도 미확보임. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다.
 
 R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다.
 
