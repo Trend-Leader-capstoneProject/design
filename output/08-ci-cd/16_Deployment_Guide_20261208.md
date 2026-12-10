@@ -29,6 +29,8 @@ Auth/Reader는 동일 Backend의 role별 컨테이너이며 별도 독립 제품
 
 API, CD helper, 공급 Runtime, APK의 revision을 독립적으로 관리한다. dev 최신이라는 이유로 기존 배포본이 갱신되지 않으며 R1 Runtime 갱신은 12/8 실측 완료, 후속 실제 공급은 별도 승인/검증 대상이다. 상세 근거: [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md).
 
+**최종 동결 재확인 (12/10):** dev 17594a4 유지, 열린 PR #150/#155/#156 확인. 기존 API Release #2와 공급 Runtime을 구분하며 새 배포 없음. 최신 사용자 운영 증거는 PR #156 미통합 인수인계로 별도 취급한다.
+
 ## 3. 배포 전 확인
 
 운영 배포와 동일한 경로를 새로운 환경에서 처음부터 재현하는 일반 설치 스크립트가 아니다. 현재 승인된 전시 환경을 재사용한다. 기존 운영 적용 계획의 단계별 결과 및 남은 범위를 먼저 확인하고, 이미 성공한 one-off 작업을 반복하지 않는다.
@@ -114,9 +116,15 @@ R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직�
 
 평가 직전 기존 APK·서버 유지. 수동 반입 재실행, 신규 배포·공급 호출, 권한·TTL 변경을 요구하지 않는다.
 
+### 6.1 FINAL-DATA-06 최종 동결 (2026-12-10)
+
+[최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 보강 전 read-only preflight PASS, categories44/trends12/sources12/maps12, db_writes0. 이전 API 12건 사용자 확인과 구분된 DB 실측이다. 신규12건/36 INSERT 승인 후 Godot 4.8 RC 3 공개(공식 아이콘·CC BY 4.0 귀속) 및 Python 3.15.3 공개(카테고리 fallback) 카드 표시 확인. 최종 COMMITTED JSON·신규 ID 목록·전체 API readback 미제공으로 24건/6분야 각4는 예상치이다. 수동 반입은 신규 자동 공급 성공이 아니다. 평가 일정 12/11, 제품/APK/서버/기존 데이터 유지, Timer 비활성, 추가 공급·재배포·재반입·기존 썸네일 UPDATE 금지. 기존 로그 또는 별도 승인된 읽기 전용 확인만으로 증거 보완 가능하며 제출 작업 차단 조건이 아니다.
+
 ## 7. Android APK 배포
 
 원본: [eas.json](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/eas.json), [app.json](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/app.json), [API Base URL 설정](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/src/app/config/apiConfig.ts). exhibition 프로필은 developmentClient=false, distribution=internal, environment=preview, android.buildType=apk. 패키지 com.trendleader.capstone, 기존 EAS project 및 signing identity 유지. EAS preview의 EXPO_PUBLIC_API_BASE_URL에는 승인된 https://<approved-domain>/api 사용. EXPO_PUBLIC_*는 번들에 포함될 수 있으므로 서버 Secret 금지.
+
+최신 dev의 eas.json, app.json 및 apiConfig.ts 직접 재확인. 배포 빌드는 명시적인 EXPO_PUBLIC_API_BASE_URL 필수이며 개발 서버 host 추론에 의존하지 않는다. 실제 preview 환경값 및 최종 build ID는 별도 미확인. 아래 명령은 현재 동결로 실행하지 않는다.
 
 최종 APK를 새로 빌드해야 한다는 별도 승인과 정확한 Frontend revision/기존 EAS 환경 확인 이후, 기존 Windows checkout의 frontend 디렉터리에서 사용하는 명령(기존 승인된 EAS CLI 필요):
 
@@ -145,6 +153,8 @@ eas build --platform android --profile exhibition
 | 공급 | 별도 승인, 이전 기록·예산·권리 유지; HOLD/EMPTY도 결과로 기록 |
 
 오류 진단: 502/TLS는 proxy/주소/인증서, 401/403은 인증/권한, 503은 readiness/maintenance, DB 1045는 인증 대상, 1146/1054는 schema revision, APK만 실패하면 Base URL/build/session을 우선 확인한다. 임의 변경보다 실제 최초 실패 계층 확인. 재평가 종료 또는 늦어도 12/15 23:59 KST까지의 기존 승인 ceiling 유지; 종료 후 연장/공급/삭제는 자동 수행하지 않는다.
+
+**최종 동결 이후:** 평가 후 수동 콘텐츠 정리는 정확한 대상 확인과 별도 승인 필요. 자동 TTL 없음. 운영 승인 만료와 서버/데이터 정리는 별개이며 무단 삭제 또는 승인 자동 연장 금지.
 
 ## 9. 원본 및 검증 한계
 

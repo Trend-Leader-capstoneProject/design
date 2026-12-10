@@ -142,6 +142,12 @@
 - PDF 문서 v1.1/공통 템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로6/가로2 총8쪽, 목차7개/전용1쪽(표시 쪽 3/4/5/6/7/8/8), 외부 링크24개 작업본과 PDF 주석 일치, 페이지 밖 단어0, Poppler 전체 렌더 확인. 이전 누적 ZIP PDF12개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
 - 등록 예정 `output/pdf/15_CI_CD_Pipeline.pdf` — 438129 bytes, SHA-256 `72beb33aba45fd5c3e9b69a647a62901425921d3c57c81e9849af582a1d3ad6f`. 채팅 제공 `15_Trend_Leader_CI_CD_구성_문서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14-15.zip`(PDF13개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 새 CI dispatch·GHCR 발행·배포·제품/DB/운영 변경 및 PR 병합 없음. 다음: 16 배포 가이드 완료 후 FR-04-B-3(11~13 통합 Test Report).
 
+### FR-04-B-2 / 16 — 배포 가이드 PDF 및 개별 산출물 제작 완료 (2026-12-10 KST)
+
+- [16 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/a1b1c44992a903321a1a7017ebfa27f3d92b622f/output/08-ci-cd/16_Deployment_Guide_20261208.md) blob `59ff38e717aafbb0e021b75b0219d66cadf84a14` 기반 명사형 편집본. 원문 2절/6.1/7절/8절 동결 보완만 추가. 7개 표45행 FNV-1a `0513db97`/`4e43a6bf`/`d5522ef1`/`ab43b7ce`/`63192149`/`9b92c645`/`953ac6f5` 일치, PowerShell 명령6줄 PDF 텍스트 보존 확인. dev17594a4, API Release #2 0ee1cefa, CD helper e7fd042c, 공급 Runtime17594a4 구분. EAS 설정3파일 직접 대조, CD-01~11 및 R20 실제 이력 보존. FINAL-DATA-06 12건 DB/API 사용자 실측, 24건 예상, 신규 카드2개 표시 구분. 재배포 및 신규 자동 공급 금지, 실제 rollback/최종 APK 전체 Acceptance 미확정 유지.
+- PDF 문서 v1.1/공통 템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로8/가로2 총10쪽, H2 목차9항목/전용1쪽 및 실제 목적지3/4/4/5/6/7/9/10/10, 고유 외부 링크22개, 페이지 밖 단어0, Poppler 전체 렌더 확인. 최초12쪽에서 불필요한 단독 문단 페이지를 줄여 10쪽으로 조정. 기존 누적 ZIP PDF13개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
+- 등록 예정 `output/pdf/16_Deployment_Guide.pdf` — 455817 bytes, SHA-256 `866995e2668d1e4ddf1e9883ab8c2b235f31755bd9df7d5bc63c9673b73aa37c`. 채팅 제공 `16_Trend_Leader_배포_가이드.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14-15-16.zip`(PDF14개/SQL1개/SHA256SUMS). FR-04-B-2 개별 산출물13/13 PDF 제작 완료(03 부록 포함 PDF14개), 바이너리 원격 등록 및 최종 제출 승인 대기. 새 CI/SSH/DB/EAS/공급/배포/rollback 실행, 제품 변경 및 PR 병합 없음. 다음: 사용자 결정에 따라 FR-04-B-3(11~13 통합 Test Report), 이후 최종 통합 검토.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
