@@ -185,6 +185,33 @@
 - 사용자 제출용 편집 기준 적용: 원문 4절 실행 계획을 검증 기준·관측 결과로 요약, 6절 실제 기록 표 유지 및 빈 양식 제외, 7절 후속 작업 제외/근거 링크 유지. 기존 Markdown/통합 Test Report 원문 보존 및 3.1/5.1/편집 기준 추가만 수행. PDF v1.1/템플릿 v1.2, A4 세로5/가로2 총7쪽, H2 목차7개/전용1쪽(3/3/4/5/6/7/7), 외부 링크22개 작업본과 PDF 주석 일치, 페이지 밖 단어0, 원본 로고 SHA256 일치, 전체 Poppler 렌더 검토. 최초9쪽에서 표 통합 및 셀 내부 여백 조정으로 7쪽, 글자 크기와 페이지 여백 유지.
 - 등록 예정 `output/pdf/13_System_Test_Report.pdf` — 428686 bytes, SHA-256 `8933edb4bba69ea01b8c088dff854c585633a300dfc25825e1b18bd22b1ac845`. 채팅 제공 `13_Trend_Leader_시스템_테스트_결과서.pdf`. 최종 누적 `Trend_Leader_PDF_제출용_정리본_01-02-03-04-05-06-07-08-09-10-11-12-13-14-15-16.zip`(8,524,162 bytes, SHA-256 `ad3468e4ac3edab6ecb976c478d4c73e859bb529a2a0e534a4357f8020596a23`, PDF17개 총165쪽/SQL1개/SHA256SUMS). 직전 제출용 정리본 PDF16개/SQL1개 바이트 및 SHA 보존, 새 manifest/CRC 검증 완료. FR-04-B-3 분리 PDF3종 제작 완료, 전체 요구 산출물16/16 PDF 제작 완료(03 부록 포함17개). 다음: 최종 산출물 통합 검토 및 바이너리 원격 등록/제출 준비. 제품 코드/운영 변경 및 PR 병합 없음.
 
+### FR-04 Final Review — 최종 제출용 PDF 통합 검토 완료 (2026-12-10 KST)
+
+- 사용자 요청에 따라 요구 산출물16종 및 PR 이력 부록(PDF17개/165쪽) 전체의 정합성·내부 작업 메모·실제 렌더링 검토. 제출용 작업명/템플릿 버전/출력 이력/채팅 및 제출 준비 표현을 정리하고 기술적 검증 근거·수치·미검증 사실·운영 안전 경계 유지. 이전 직접 PDF 편집의 CFF subset 한글 표시 결함 발견(특히 08번 p11). 01/05/07/08/16 관련 편집 영역 복구 및 정상 글꼴 임베딩. PDF15개 수정, 42쪽 변경/123쪽 동일 렌더링, 03 PR 이력 부록·10번 PDF 및 SQL 원본 바이트 유지. 기존 Markdown 원문 및 통합 Test Report 변경 없음.
+- 실제 ZIP PDF 표 대조: 05/06/09 서비스 API22 method/path 일치, 06 상태 확인3 추가 총25. 초기 API14/22(63.6%), 화면8/13(61.5%)는 역사적 설계 대응 비중. SQL17테이블/116컬럼/17PK/18FK/20UNIQUE/2CHECK/11 비유니크 인덱스, 원격 Git blob 02feecaa7d73a4e4d7bda84203b607b5f1e418ac 일치. dev17594a4 CI3536 mixed PASS/0FAIL/1SKIP, 별도 smoke3/3 및 내부22확인점, Release #2 0ee1cefa 성공 재조회. 10/13 시스템 시나리오15개 상태 일치(과거 한정 PASS5, 부분6, 나머지4 분류 각1); 최종 E2E 통과율 아님. FINAL-DATA-06 DB/API12건 실측 및 신규 카드2개 관측, 전체24건 예상치 유지.
+- feature PR155개/merged150/closed-unmerged2/open3, branches40 재조회 일치. #155 head는 4274ff6으로 변경되었으나 과거 부록의 기준 시점 기록 보존. #150/#156 유지. feature/design public 확인; 모든 외부 URL의 실제 접속 및 수신자 권한 전수 검증은 미수행. PDF165쪽 전체 재열기/텍스트 추출, 117 H2 목차 목적지/표시 쪽 번호, 내부 링크810, 외부 고유 URL506 보존, 페이지 밖 텍스트0, 수정42쪽 Poppler 렌더 재검토. 일반 credential 패턴 검사 일치0(완전한 비밀 검증 보장은 아님). 일부 PDF 저장 과정의 부가 메타데이터 경고 후 최종 재열기/렌더링 통과, 전자서명·출처 메타데이터 별도 검증 없음.
+- 최종 누적 `Trend_Leader_최종_제출용_산출물_Final_Review.zip` — 9,181,543 bytes, SHA-256 `4c4a8c2a0e9ec7543611ce45b97b254b4240d20937b26a2f931280b68ef82b22`. PDF17개/165쪽, SQL1개, SHA256SUMS(18개 payload 검증, ZIP CRC PASS). 이전 누적 ZIP 및 PDF 해시를 대체하는 최종 제출용 패키지; 아래 최신 해시와 ZIP manifest 기준. 제출용 PDF에는 검토 과정 메모를 추가하지 않음. PDF 바이너리 원격 등록 및 최종 제출 승인 대기. 신규 테스트/CI dispatch/제품/운영 변경·PR 병합 없음.
+
+| output/pdf 파일 | 최신 SHA-256 |
+| --- | --- |
+| 01_Development_Environment_Guide.pdf | `00506766e9da3188da35acf114770c6b5003d1efe99b13915f77915f28e26ac2` |
+| 02_System_Architecture.pdf | `1395a12834098b95083c4f6cadb4c06d5b35320c25a9f38fb7658b12439a9634` |
+| 03_Git_Repository_Collaboration.pdf | `156d290c5fe5015da80ef047a67b7b305b439d7b733025eed93dab265bfae56c` |
+| 03_PR_Branch_History.pdf | `f18190728ab22bb51f8b7484eb88659f07b43c52bd6aa35e93ad86c1a3422661` |
+| 04_DB_Schema_DDL.pdf | `cd02dca18fe9cd507ae5478ea9e20372e38cab064bc15e95e4192b1050818477` |
+| 05_API_Implementation_Status.pdf | `b92880667ae0795356164441c10dd8edd272366b9189bf050f3c44a578eeca69` |
+| 06_API_Specification.pdf | `cb0f4f649624ff4a737d32d61efcb4e3b624ee0682014f965a72ec8b85182f2a` |
+| 07_Core_Business_Logic.pdf | `abe9376dbec35ac10620d7b1f914f2440ace900042423e4b01e4cc90b1e7bfed` |
+| 08_Screen_Implementation_Status.pdf | `012f1321f2704436813990e8dd5e9b0d116d068e31c7071e76948443d5c3d419` |
+| 09_API_Integration_Results.pdf | `3a33e7d06a6f8f9d3f19bc1cc78d9c5aca06a8aeda80ff55a9f1b3341fba7ab4` |
+| 10_System_Integration_Status.pdf | `1f42c0f4eb5d3106af7215fad2b42d66ed54b7e56785403496272c6ff3f506a9` |
+| 11_Unit_Test_Report.pdf | `d38eb3474fab884c088440ac8dcacc48c75e34827ba79459b48e2c791338daa2` |
+| 12_Integration_Test_Report.pdf | `15176493c696ad2d2ee4effa97b3862d9d6a5bb3204c7e6de2921a92e67ba356` |
+| 13_System_Test_Report.pdf | `a15e24c3942736e3e78ab2425316c84f6da448eeeefbe22a8d903c4abda5b476` |
+| 14_Bug_Issue_Report.pdf | `f678e2585fec305a10654ea64ee3d5f7a17a20e7c59845a57b3610d8e4d25025` |
+| 15_CI_CD_Pipeline.pdf | `49c09ba7b6e09db598988a2dce6efd62b1cc45115372c9b89fdfda2896137c14` |
+| 16_Deployment_Guide.pdf | `958c472ea5e83a05b4615abaa0165f2a9f83b5147fa3253628fd7b77a1c969a2` |
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
