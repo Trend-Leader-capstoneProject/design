@@ -34,6 +34,8 @@ flowchart TD
 
 실제 YAML은 feature 저장소에 유지하며 복제한 별도 실행 workflow를 만들지 않는다. EAS는 별도 수동 빌드 설정으로 위 Actions Job에 포함되지 않는다. CD checks는 경로 필터 때문에 모든 PR의 필수 체크로 간주하지 않는다.
 
+**최종 동결 재대조 (2026-12-10):** 최신 dev에서 위 3개 YAML 및 frontend/eas.json 직접 확인. CI 3개 Job, CD check 1개 Job, Release 2개 Job 구성 유지. EAS exhibition APK는 GitHub Actions의 자동 운영 배포가 아니다.
+
 ## 3. CI 상세 구성
 
 | Job | 실행 환경 | 단계/명령 | 제한 |
@@ -101,3 +103,9 @@ PR #153 R20, #154 운영 증거 및 R1 개정 코드 통합(merge SHA 17594a4), 
 근거: [현재 작업 인수인계 (고정 revision)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/prompt/Trend_Leader_Current_Work.md); [기존 CI-only 가이드(역사적)](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/docs/onboarding/Trend_Leader_CI_CD_Guide.md); [EAS 프로필](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/eas.json); [발행 증거 검증](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/tools/exhibition_cd/release_evidence.py); [운영자 서비스](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/tools/exhibition_cd/operator_service.py). 최신 API/CD 원본을 우선하며 이전 CI-only 설명을 현행 CD 미구현으로 해석하지 않는다.
 
 이번 산출물 작성은 코드/Workflow/Job 원본과 기존 사용자 운영 보고를 대조한 문서 작업이다. 새 CI dispatch, GHCR push/pull, 실제 서버 접속, 배포/DB/권한/공급 변경 또는 PR merge를 수행하지 않았다. 세부 설정, 실제 전체 APK E2E 및 신규 공급 검증은 별도.
+
+### 7.1 최종 개발 동결 (2026-12-10)
+
+[최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합) 기준 제품/APK/서버/기존 데이터 유지 및 Timer 비활성. 평가 전 추가 공급·재배포·재반입 금지. 기존 API Release #2 및 공급 Runtime revision 분리 유지. 보강 전 DB 12건 및 API 12건 사용자 관측, 신규 Godot/Python 카드 2건 표시 확인. 24건은 전체 readback 미확보로 예상치이며 수동 반입을 자동 공급 성과나 새 배포 증거로 계산하지 않는다. 최신 CI 성공은 기존 자동 검증 증거이며 신규 실행 또는 최종 E2E 통과로 확대하지 않는다.
+
+CI #47988821396 3개 Job 및 Backend 내부 R20 smoke 3개 step success, 제품 push CI #47063276782 및 Release #47068667961(verify-source/publish, build/immutable evidence) success, exact SHA 일치 재조회. 신규 CI dispatch·발행·배포 없음. 최신 dev17594a4, 열린 PR #150/#155/#156 유지.

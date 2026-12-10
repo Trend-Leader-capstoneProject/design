@@ -136,6 +136,12 @@
 - PDF 문서 v1.1/템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로10쪽, 목차4항목/전용1쪽 및 실제 목적지3/4/9/10, 13개 사례 설명 단일 페이지 내 배치, PDF 고유 외부 링크45개, 페이지 밖 단어0, Poppler 전체 렌더 확인. 최초 12쪽에서 사례 단위 자동 배치로 불필요한 여백 감소. 이전 누적 ZIP PDF11개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
 - 등록 예정 `output/pdf/14_Bug_Issue_Report.pdf` — 456909 bytes, SHA-256 `9a71799ff1845068bfadec6563e2e6d903203fc0cfddc0f32084195abb60e216`. 채팅 제공 `14_Trend_Leader_버그_이슈_리포트.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14.zip`(PDF12개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 제품/DB/서버 변경 및 PR 병합 없음. 다음: 15 CI/CD 구성 문서.
 
+### FR-04-B-2 / 15 — CI/CD 구성 문서 PDF (2026-12-10 KST)
+
+- [15 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/9480f58a59b0ae95d99a923134c8246d7a181807/output/08-ci-cd/15_CI_CD_Pipeline_20261208.md) blob `c9baf948268da33f0736d7e8a164a464999b7ce7` 기반 명사형 편집본. 원문 2절/7.1 동결 보완만 추가. 4개 표22행 FNV-1a `908b5f24`/`dbe4a261`/`725681f4`/`a4abb8cf` 일치. 기존 Mermaid 11노드/12연결(실선10·점선2)을 SVG로 재배치. 최신 dev YAML3개 및 EAS 설정 직접 재대조, CI3 Job/CD check1/Release2, CI3536 PASS·1 skip 및 별도 R20 smoke3, 기존 제품 Release #2 0ee1cefa와 공급 Runtime17594a4 구분. CI/Release run 및 Job 성공 재조회, B-1 승인 기반 반자동 CD 유지. FINAL-DATA-06 동결 및 12건 실측/24건 예상/카드2개 구분.
+- PDF 문서 v1.1/공통 템플릿 v1.2, 원본 로고 SHA256 일치, A4 세로6/가로2 총8쪽, 목차7개/전용1쪽(표시 쪽 3/4/5/6/7/8/8), 외부 링크24개 작업본과 PDF 주석 일치, 페이지 밖 단어0, Poppler 전체 렌더 확인. 이전 누적 ZIP PDF12개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
+- 등록 예정 `output/pdf/15_CI_CD_Pipeline.pdf` — 438129 bytes, SHA-256 `72beb33aba45fd5c3e9b69a647a62901425921d3c57c81e9849af582a1d3ad6f`. 채팅 제공 `15_Trend_Leader_CI_CD_구성_문서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10-14-15.zip`(PDF13개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 새 CI dispatch·GHCR 발행·배포·제품/DB/운영 변경 및 PR 병합 없음. 다음: 16 배포 가이드 완료 후 FR-04-B-3(11~13 통합 Test Report).
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
