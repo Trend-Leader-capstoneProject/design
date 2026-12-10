@@ -76,6 +76,12 @@
 - 등록 예정 `output/pdf/02_System_Architecture.pdf` — 613956 bytes, SHA-256 `96091941ac2c76ce2525168b890a707173c6a38bd8c20214c309567fca1fb250`.
 - 채팅 다운로드 파일 `02_Trend_Leader_전체시스템개략도.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02.zip`. 다음: 06 API 명세서 PDF.
 
+### FR-04-B-2 / 06 — API 명세서 PDF 제작 (2026-12-10 KST)
+
+- [06 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/44127e3a82c2d61ab8e88e218fa66035231087a4/output/03-backend/06_API_Specification_20261208.md) blob `8349e456ccc233e2d6f8afda659d8b8831865b16` 조회 기반 명사형 편집본. 원문 서두 CI #47988821396 실행 중 표기를 실제 3개 Job success 및 기존 10절 결과와 일치하도록 한 곳만 수정함. API 계약/표/코드 변경 없음.
+- 문서 v1.1, PDF 템플릿 v1.2, A4 세로10/가로2 총12쪽. 원본 로고, 목차 10항목/1쪽 및 실제 링크 목적지 3/3/5/7/8/9/10/11/11/12 확인. 전체 API 인벤토리25개 및 표107행(헤더/구분선 포함), JSON7·PowerShell1 블록과 기존 링크45건(고유41개)의 편집본 원문 일치 검증. 12/10 사용자 직접 확인 결과(API 12건 노출, 설치 APK 맞춤 목록) 추가, 총 고유 외부 링크42개 PDF 반영 확인. 실행 중인 OpenAPI export·25개 API 전수 호출·제품 코드 변경은 미수행. 처음 출력에서 login_id 정규식이 Pandoc 각주로 변환되어 코드 서식으로 보호하고 PowerShell 안내/코드 분리 수정, 전체 재렌더 및 PDF 텍스트 대조 완료.
+- 등록 예정 `output/pdf/06_API_Specification.pdf` — 426355 bytes, SHA-256 `8be19557de42f2439692e38fd5620570599574e6dd642ac97a7826a751130432`. 채팅 제공 `06_Trend_Leader_API명세서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-06.zip` (01/02/06 동일 바이트 및 SHA256SUMS). 로컬-연결 도구 간 바이너리 전달 제한으로 PDF 원격 등록 미완료. 다음: 03 Git Repository 및 협업 관리 PDF.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.

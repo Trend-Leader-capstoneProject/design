@@ -2,7 +2,7 @@
 
 > v1.0 | 2026-12-08 KST | 소스 기반 구현 계약
 > 상세 소스 확인 기준 feature/dev `d5d3fb0b6d936740f7ee767e5ee49205698f931c`; 쓰기 직전 최신 dev `17594a40c535fec197746f87bb604ab183e491bb`까지 비교 검증.
-> 두 revision의 [변경 비교](https://github.com/Trend-Leader-capstoneProject/feature/compare/d5d3fb0b6d936740f7ee767e5ee49205698f931c...17594a40c535fec197746f87bb604ab183e491bb)에서 R20 공급 코드·스크립트·테스트·설계/인수인계 26개 변경만 확인; API Router/Schema/Service/인증 계약 변경 없음. 최신 CI [47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396)는 조회 시 실행 중, 기존 [47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297) success와 구분.
+> 두 revision의 [변경 비교](https://github.com/Trend-Leader-capstoneProject/feature/compare/d5d3fb0b6d936740f7ee767e5ee49205698f931c...17594a40c535fec197746f87bb604ab183e491bb)에서 R20 공급 코드·스크립트·테스트·설계/인수인계 26개 변경만 확인; API Router/Schema/Service/인증 계약 변경 없음. 최신 CI [47988821396](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47988821396)는 completed/success 확인, 기존 [47744324297](https://github.com/Trend-Leader-capstoneProject/feature/actions/runs/47744324297) success와 구분.
 > 마지막 확인 운영 API 제품 Release #2 `0ee1cefae6b775a8181885296de5dca60d0f6b8e`는 최신 dev와 다르다.
 > [05 구현 현황](05_API_구현_미구현_현황표_20261206.md) · [09 연동 결과](../04-frontend/09_API_연동_요청_응답_결과서_20261206.md) · [01 개발 환경](../01-development-environment/01_Development_Environment_Guide_20261208.md).
 
