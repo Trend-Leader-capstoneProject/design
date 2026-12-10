@@ -63,6 +63,11 @@
 
 - [PDF 규격 v1.2](_templates/PDF_Export_Standard.md): H2 대제목/부록 중심 목차 전용 1페이지, 중앙 132mm 폭·24mm 점선·쪽 번호 우측 정렬. 원문·로고·문체·운영 판정 유지. 시안 7p 및 실제 07/09/통합 보고서 제목 기반 레이아웃 시험 통과, 초과 입력 차단. 개별 완성 PDF는 FR-04-B-2/B-3에서 검증. ZIP/PDF 채팅 제공.
 
+### FR-04-B-2 / 01 — 개발 환경 가이드 PDF 제작 (2026-12-10 KST)
+
+- [01 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/85ea5ec1171b0b7602e8b5eaba22f38183c7107f/output/01-development-environment/01_Development_Environment_Guide_20261208.md) blob `c5ab041c53bc6cd317d2b5b83869087c0fbeb836`을 연결 계정에서 조회하여 PDF용 명사형 편집본 제작. 원문은 보존. v1.2 템플릿, 문서 v1.1, A4 세로10쪽, 원본 로고, 목차 10항목/1쪽, 14개 PowerShell 블록 원문 일치, 52개 표 행(헤더/구분선 포함) 유지, 34개 고유 작업본 외부 링크의 PDF 주석 및 10개 목차 목적지 일치 확인. 12/10 사용자 실측 후속 증거 반영. 전체 페이지 Poppler 렌더 확인 후 frontend/ 안내·명령 분리 문제 수정 및 재출력.
+- 채팅 제공 파일 `01_Trend_Leader_개발환경가이드.pdf`, SHA-256 `0a029d033d430dcd4853f5ec65109fbe931208d7182c434f1d36686d1edb9e17` (바이너리 저장소 미반영). GitHub 원문 직접 다운로드는 로컬 DNS 제한으로 실패하여 연결 원문을 보고 편집본을 구성함; 전체 바이트 동일본이 아닌 편집 산출물임. 신규 환경 설치/실행·운영 변경 없음. 다음: 02 시스템 개략도 PDF.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
