@@ -68,6 +68,14 @@
 - [01 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/85ea5ec1171b0b7602e8b5eaba22f38183c7107f/output/01-development-environment/01_Development_Environment_Guide_20261208.md) blob `c5ab041c53bc6cd317d2b5b83869087c0fbeb836`을 연결 계정에서 조회하여 PDF용 명사형 편집본 제작. 원문은 보존. v1.2 템플릿, 문서 v1.1, A4 세로10쪽, 원본 로고, 목차 10항목/1쪽, 14개 PowerShell 블록 원문 일치, 52개 표 행(헤더/구분선 포함) 유지, 34개 고유 작업본 외부 링크의 PDF 주석 및 10개 목차 목적지 일치 확인. 12/10 사용자 실측 후속 증거 반영. 전체 페이지 Poppler 렌더 확인 후 frontend/ 안내·명령 분리 문제 수정 및 재출력.
 - 채팅 제공 파일 `01_Trend_Leader_개발환경가이드.pdf`, SHA-256 `0a029d033d430dcd4853f5ec65109fbe931208d7182c434f1d36686d1edb9e17` (바이너리 저장소 미반영). GitHub 원문 직접 다운로드는 로컬 DNS 제한으로 실패하여 연결 원문을 보고 편집본을 구성함; 전체 바이트 동일본이 아닌 편집 산출물임. 신규 환경 설치/실행·운영 변경 없음. 다음: 02 시스템 개략도 PDF.
 
+### FR-04-B-2 / 02 — 전체 시스템 개략도 PDF 제작 및 PDF 저장 경로 (2026-12-10 KST)
+
+- [02 설명 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/027981d3e78886b53f4b42a8c0458142db0e7f62/output/01-development-environment/architecture/02_Architecture_Description.md) blob `ebbcdaea648c4b64cab686b612a9eda4366136bb` 기반 명사형 편집본, v1.2 PDF 템플릿 적용. 원격 SVG blob `48a9fc9523699ded1049f4d0b885f76bd07815ed`와 로컬 Git hash-object 일치. SVG v1.1 구조·각주 유지, 12/10 사용자 확인은 3절 별도 보완. A4 세로5/가로1 총6쪽, 원본 로고, 목차 5항목/1쪽 및 실제 목적지 3/4/4/5/6 일치, 외부 링크 17개 고유 URL, 3쪽 벡터 경로 및 텍스트 추출 확인. 초기 가로 설명 문단 넘침 수정 후 전체 페이지 렌더 확인. 운영 재실측·코드·배포 변경 없음.
+- 사용자 요청에 따라 PDF는 design 작업 브랜치의 `output/pdf/` 아래 영문 고정 파일명으로 관리하기로 함. **바이너리 원격 등록은 미완료**: 로컬 GitHub DNS 제한 및 연결 도구의 로컬 파일 바이트 전달 경로 미확보. 01/02 파일 및 SHA256SUMS를 동일 바이트로 ZIP에 제공함. 원격 등록 후 blob 및 SHA256 확인 예정이며 현재 존재하지 않는 PDF에 링크하지 않음.
+- 등록 예정 `output/pdf/01_Development_Environment_Guide.pdf` — 542477 bytes, SHA-256 `0a029d033d430dcd4853f5ec65109fbe931208d7182c434f1d36686d1edb9e17`.
+- 등록 예정 `output/pdf/02_System_Architecture.pdf` — 613956 bytes, SHA-256 `96091941ac2c76ce2525168b890a707173c6a38bd8c20214c309567fca1fb250`.
+- 채팅 다운로드 파일 `02_Trend_Leader_전체시스템개략도.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02.zip`. 다음: 06 API 명세서 PDF.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
