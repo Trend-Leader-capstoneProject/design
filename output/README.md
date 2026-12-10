@@ -118,6 +118,12 @@
 - PDF 문서 v1.1/템플릿 v1.2, A4 세로8/가로3 총11쪽, 목차8개/전용1쪽 및 목적지3/4/5/7/8/8/9/11 검증. 원문 7개 표 64행 체크섬 각각 일치(`f454578e`, `9bb7227e`, `93326923`, `e2c73927`, `c795afd8`, `e5acddd5`, `0145b66a`), 원문 고유 외부 링크50개 FNV-1a `899cde5e` 일치, 최종 PDF 고유 외부 링크62개 일치(URL 인코딩 정규화), 페이지 밖 단어0, 원본 로고 SHA256 일치. 첫 출력12쪽에서 집계표/시안 배치 개선 후 최종11쪽 전체 Poppler 렌더 확인. 이전 누적 ZIP PDF8개/SQL1개 manifest 해시 일치 및 동일 바이트 보존.
 - 등록 예정 `output/pdf/08_Screen_Implementation_Status.pdf` — 591426 bytes, SHA-256 `c155c46f07d2826dac4c723f617a215c59d904b7ac691f5df04d32452329b7b3`. 채팅 제공 `08_Trend_Leader_화면_구현_미구현_현황표.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08.zip`(PDF9개/SQL1개/SHA256SUMS). PDF 바이너리 등록 대기(로컬 파일 바이트 전달 제약). 신규 제품·운영 실행·PR 병합 없음. 다음: 09 API 연동 요청·응답 결과서.
 
+### FR-04-B-2 / 09 — API 연동 요청·응답 결과서 PDF (2026-12-10 KST)
+
+- [09 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/a5c10596d1cabe6ed3a54aedb63cfe3306afae4c/output/04-frontend/09_API_연동_요청_응답_결과서_20261206.md) blob `388316fb039f315c2630fd9c3108e68c24e5bb40` 기반 명사형 편집본. 원문 2.1/OBS-08/5.1 보완만 추가. 기존 22개 연동 인벤토리 행 FNV-1a `11ccf347` 일치, OBS-01~07 및 E2 예시 3개 유지. 12/6→동결 dev 변경43파일 중 Frontend/API/Schema/API test 경로 변경0. PR #105/#113 팀원·공동 통합 기여, 12건 DB/API 사용자 실측과 24건 예상 및 신규 카드2개 표시 구분. 최종 원본 HTTP 전문 및 전수 E2E 미확보. 새 API/DB/외부 공급 실행 또는 제품 변경 없음.
+- PDF 문서 v1.1/템플릿 v1.2, A4 세로10/가로3 총13쪽, 목차8개/전용1쪽 및 목적지3/4/7/10/11/12/12/13 확인, 전체 렌더 확인, 페이지 밖 단어0, PDF 고유 외부 링크36개. 기존 누적 ZIP PDF9개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존, 신규 포함 ZIP 무결성 확인.
+- 등록 예정 `output/pdf/09_API_Integration_Results.pdf` — 423017 bytes, SHA-256 `05fdb2c1a8dea15870b42857c0d81c6c434a53faad35688e6793d50298bc14ef`. 채팅 제공 `09_Trend_Leader_API_연동_요청_응답_결과서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09.zip`(PDF10개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 다음: 10 시스템 통합 진행 현황.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
