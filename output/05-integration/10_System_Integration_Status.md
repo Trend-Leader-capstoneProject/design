@@ -64,6 +64,10 @@ flowchart LR
 
 H/P/A/N/F 및 실행 완료·적격 미달 상태는 역사적 증거의 수준이며 최종 판정 PASS/FAIL/BLOCKED/NOT_RUN과 구분한다. O02는 이미 확인한 과거 공급 경로를 보존하는 항목으로 R20 완료 조건의 대체재가 아니다.
 
+### 4.1 최종 동결 및 서비스 통합 기여 (2026-12-10)
+
+최신 dev `17594a40c535fec197746f87bb604ab183e491bb` 유지 및 13번 역사적 증거 분류표의 15개 ID·상태 일치 확인. 사용자 대표 코드 대응 8/8과 과거 한정 PASS 5/15, 부분 관측 6/15 등 기존 분모/집계 유지. [PR #105](https://github.com/Trend-Leader-capstoneProject/feature/pull/105), [PR #113](https://github.com/Trend-Leader-capstoneProject/feature/pull/113)의 계정·세션 통합 기여는 U01/U02/U05~U07 관련 경로와 연계한다. 내 정보·닉네임·사진·비밀번호·탈퇴·Refresh Rotation과 인증 상태 관리 포함; 개인 단독 기여/최신 전수 Acceptance로 확대하지 않는다. PR #150/#155/#156은 열린 상태이며 #156 실측 인수인계는 dev 미통합 증거이다.
+
 ## 5. 실제 공급 성과 및 미달 기준
 
 | 기준점 | 실제 기록 | 해석 |
@@ -83,6 +87,12 @@ H/P/A/N/F 및 실행 완료·적격 미달 상태는 역사적 증거의 수준�
 R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다.
 
 과거 목표 미달 증거 분류와 15개 분모는 유지하며, 수동 반입은 별도 시연 보완의 부분 관측이다.
+
+### 5.1 FINAL-DATA-06 최종 동결 보완 (2026-12-10)
+
+[최종 개발 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): read-only preflight PASS, categories44/trends12/sources12/maps12, db_writes0. 이전 API 12건 노출 사용자 보고와 별도로 보강 전 DB 실측 확보. 신규12건/36 INSERT 승인 이후 Godot 4.8 RC 3 공개(공식 아이콘 및 CC BY 4.0 귀속)와 Python 3.15.3 공개(카테고리 fallback) 두 카드의 실기기 표시 확인. 최종 COMMITTED JSON·신규 ID·전체 API readback 미제공으로 24건/6분야 각4는 예상치이다. U04/O06의 시연 보완 증거에 해당하며 기존 15개 역사적 증거 분류 및 R20 자동 공급 미실행(O05) 유지. 수동 반입의 신규 자동 공급 실적 합산 금지.
+
+평가 12/11 및 사용자 Feature Freeze 결정 우선. 이하 남은 통합 순서는 역사적 검증 계획으로 보존하되 제품/APK/서버/기존 데이터 유지, Timer 비활성, 추가 공급·재배포·재반입 금지. 필요한 증거는 기존 로그 또는 별도 승인된 읽기 전용 확인 우선이며 문서 제출 작업의 차단 조건이 아니다. 13번 및 통합 Test Report 최종 편집 시 이 보완 증거와 기존 판정의 구분을 동일하게 유지한다.
 
 ## 6. 남은 통합 순서
 

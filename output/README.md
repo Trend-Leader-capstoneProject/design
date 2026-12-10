@@ -124,6 +124,12 @@
 - PDF 문서 v1.1/템플릿 v1.2, A4 세로10/가로3 총13쪽, 목차8개/전용1쪽 및 목적지3/4/7/10/11/12/12/13 확인, 전체 렌더 확인, 페이지 밖 단어0, PDF 고유 외부 링크36개. 기존 누적 ZIP PDF9개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존, 신규 포함 ZIP 무결성 확인.
 - 등록 예정 `output/pdf/09_API_Integration_Results.pdf` — 423017 bytes, SHA-256 `05fdb2c1a8dea15870b42857c0d81c6c434a53faad35688e6793d50298bc14ef`. 채팅 제공 `09_Trend_Leader_API_연동_요청_응답_결과서.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09.zip`(PDF10개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 다음: 10 시스템 통합 진행 현황.
 
+### FR-04-B-2 / 10 — 시스템 통합 진행 현황 PDF (2026-12-10 KST)
+
+- [10 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/ae7c30351eb6a289a203dc554b05c086725d4a0d/output/05-integration/10_System_Integration_Status.md) blob `2fe0e178fab0f32187fb6c4c664015b5c3e74727` 기반 명사형 편집본. 원문 4.1/5.1 동결 보완만 추가. 최신 dev17594a4, 13번 기존 15개 ID·증거 분류 유지(사용자8/운영7, 코드 대응8/8, 과거 한정5/부분6/자동·번들1/운영 미실행1/실행·적격 미달1/과거 목표 미달1). 기존 표32행 FNV-1a `a1d0a40b`/`c3a4d7c2`/`bcd152b3` 일치(원본 15행 표는 PDF에서 사용자/운영 분할, 재결합 해시 일치). 기존 Mermaid 노드7/연결7(실선3·점선4) Graphviz SVG 변환. 팀원 계정·세션 연동 기여 및 FINAL-DATA-06 12건 DB/API 실측, 24건 예상, 신규 카드2개 표시, R20 신규 공급 미실행 분리. 최종 전수 E2E 및 자동 공급 성공 미확정 유지.
+- PDF 문서 v1.1/템플릿 v1.2, 원본 로고, A4 세로7/가로3 총10쪽, H2 목차7항목/전용1쪽 및 실제 목적지3/3/4/5/8/10/10, 외부 링크21개 작업본과 PDF 주석 일치, 페이지 밖 단어0, Poppler 전체 렌더 확인. 기존 누적 ZIP PDF10개/SQL1개 manifest SHA256 일치 및 동일 바이트 보존.
+- 등록 예정 `output/pdf/10_System_Integration_Status.pdf` — 444833 bytes, SHA-256 `6f09c261476d7e1b3e3612a5ff93a791a466ceb851e1d9a233354c1f6be8222a`. 채팅 제공 `10_Trend_Leader_시스템_통합_진행_현황.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06-07-08-09-10.zip`(PDF11개/SQL1개/SHA256SUMS). PDF 바이너리 원격 등록 대기. 신규 테스트/API/DB/공급/운영/제품 변경 및 PR 병합 없음. 다음: 14 버그·이슈 리포트.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
