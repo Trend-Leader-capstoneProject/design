@@ -100,6 +100,12 @@
 - SQL 사본 Git blob SHA 원격 일치, 16714 bytes, SHA-256 `084b40e6f6ae765f3b4bf98f3047904dac073184a81755271be26be4022bb5eb`. CREATE TABLE17/INDEX11, 컬럼116, PK17/FK18/UQ20/CK2, CASCADE14/RESTRICT3/SET NULL1. DDL 실행, 운영 DB 연결, 물리 스키마 재검증 없음. 기존/운영 DB 적용 금지. SQL은 이미 저장소에 존재함.
 - 등록 예정 `output/pdf/04_DB_Schema_DDL.pdf` — 428290 bytes, 최종 전달본 SHA-256 `7836fab1560762beed510c1079a84433e5098b1e93a76c502a0f3d00381abf97`. 채팅 제공 `04_Trend_Leader_DB스키마_DDL.pdf`, `04_Trend_Leader_Schema_DDL_20261208.sql`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-06.zip`(PDF6개/SQL1개/SHA256SUMS). 기존 01/02/03본문/03부록/06은 이전 누적 ZIP에서 원격 인덱스의 SHA256과 일치한 바이트 그대로 보존함. 별도 첨부 03 PDF의 해시는 ZIP과 달라 기존 ZIP을 정본 기준으로 선택함. 새 PDF 바이너리 원격 등록 대기, SQL 중복 추가 없음. 다음: 05 API 구현·미구현 현황표.
 
+### FR-04-B-2 / 05 — API 구현·미구현 현황표 PDF (2026-12-10 KST)
+
+- [05 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/6725b5504a30492382feea807620f169c362436f/output/03-backend/05_API_구현_미구현_현황표_20261206.md) blob `9c48ad345cee099b85a29cf782410c46f13cc9cd` 기반 명사형 편집본. 원문에는 6.1절 최종 동결 기준 보완만 추가함. 12/6→동결 dev 변경43파일 중 API Router/main/config/schemas 변경0, 22개 초기 매핑 및 A10/C4/N8·신규8·서비스22/상태3/전체25 유지. 63.6%는 초기 작업표 기준 대응률이며 Notion 상세 전수 대조/학교 공식 분모·MVP 완료율 미확정. 최신 CI 3 Job success 및 사용자 실측·FINAL-DATA-06 구분 반영. 실제 API 호출/Runtime OpenAPI 추출·시험 재실행·제품/운영 변경 없음.
+- PDF 문서 v1.1/템플릿 v1.2, A4 세로6/가로3 총9쪽, 원본 로고, 목차7항목/전용1쪽 및 실제 내부 링크 목적지 3/5/7/8/8/9/9, 원문 표68행 FNV-1a `716b2544` 일치, 기존 링크31개 순서/값 체크섬 `690298a2` 일치, 고유 외부 링크37개 실제 PDF 주석 확인, 25개 구현 Method+Path PDF 텍스트 확인, 페이지 밖 단어0. 전체 렌더 확인 후 전체/도메인 집계표 한 페이지 배치 및 재출력. 기존 누적 ZIP의 PDF6개/SQL1개 SHA256 일치 확인 후 동일 바이트 보존.
+- 등록 예정 `output/pdf/05_API_Implementation_Status.pdf` — 453327 bytes, SHA-256 `a77f361b0453d7883d96f07d538513b90db069dd406887580599702a644d31d2`. 채팅 제공 `05_Trend_Leader_API_구현_미구현_현황표.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-05-06.zip`(PDF7개/SQL1개/SHA256SUMS). 로컬-연결 도구 간 PDF 바이트 전달 제약으로 바이너리 원격 등록 대기. 다음: 07 핵심 비즈니스 로직.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
