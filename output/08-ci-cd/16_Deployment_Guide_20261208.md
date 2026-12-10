@@ -108,6 +108,12 @@ OPS-08은 사용자 제공 일부 JSON이 잘려 최상위 최종 status, trend_
 
 [10 통합 현황](../05-integration/10_System_Integration_Status.md)·[13 시스템 테스트](../06-testing/13_System_Test_Report.md)와 동일 증거를 사용한다. [PR #156 고정 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)의 사용자 실측(아직 dev 미통합) 기준, 12/8 R1-04 Runtime 17594a4 갱신 및 보호 검사 4/4 PASS, 12/9 14:05:35 R1-05 ordinal2 비게시 Probe 완료(보호 검사 3/3 PASS, raw176/selected0, EMPTY, Collector1/Writer0/DML0/GRANT0). 기존 Slot6·Journal 보존, ordinal2/예약4/IDLE/slot disabled/pending 없음. 신규 공급 미실행, 실행 후 실제 잔액 미확인. 현재 운영 상태를 새로 실측한 것은 아니다.
 
+[12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 기존 3건이 유효·조회 가능하다는 전제에서 총12건/6분야 각2 예상이며 전체 DB/API/APK readback 및 6분야 검증은 미확인. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다.
+
+R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다.
+
+평가 직전 기존 APK·서버 유지. 수동 반입 재실행, 신규 배포·공급 호출, 권한·TTL 변경을 요구하지 않는다.
+
 ## 7. Android APK 배포
 
 원본: [eas.json](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/eas.json), [app.json](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/app.json), [API Base URL 설정](https://github.com/Trend-Leader-capstoneProject/feature/blob/17594a40c535fec197746f87bb604ab183e491bb/frontend/src/app/config/apiConfig.ts). exhibition 프로필은 developmentClient=false, distribution=internal, environment=preview, android.buildType=apk. 패키지 com.trendleader.capstone, 기존 EAS project 및 signing identity 유지. EAS preview의 EXPO_PUBLIC_API_BASE_URL에는 승인된 https://<approved-domain>/api 사용. EXPO_PUBLIC_*는 번들에 포함될 수 있으므로 서버 Secret 금지.
@@ -125,7 +131,7 @@ eas build --platform android --profile exhibition
 
 빌드 실행 자체는 이번 문서 작성에서 미수행. 기존 성공 APK가 범위에 맞으면 재빌드 불필요. EAS 빌드 결과 링크/ID, commit/tree, 앱 version/build, 설치 기기, 대상 API revision 및 실제 실기기 검증 결과를 기록. 내부 APK 다운로드·설치는 승인된 팀원/기기 범위만. Play Store 공개 배포 아님. signing credential을 새로 만들거나 기존 것을 덮어쓰지 않는다.
 
-최종 Acceptance: 13번 U01~U08 사용자 흐름 및 O05/O06의 실제 동일 데이터 API→APK/원문 확인. 과거 조회3개 및 Expo Go 결과와 최종 설치 앱 전수 검증을 구분한다. 실제 공급 적격 데이터가 없으면 정상 빈 상태와 데이터 공급 목표 미달을 각각 기록한다.
+최종 Acceptance: 13번 U01~U08 사용자 흐름 및 O06 동일 데이터 API→APK/원문 확인. 기존 조회3개와 수동 반입 후 카드 일부 관측을 최종 설치 앱 전수 검증과 구분한다. O05 자동 공급은 이번 평가에서 동결된 별도 기술 목표로 보존한다.
 
 ## 8. 배포 후 확인 및 운영 종료
 

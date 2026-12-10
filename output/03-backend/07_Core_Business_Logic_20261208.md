@@ -506,6 +506,8 @@ HASH = re.compile(r"[a-f0-9]{64}\Z")
 
 Draft HEAD `a69292394f76bb2b4828eae50bfb39e4c911f29b`의 [인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/a69292394f76bb2b4828eae50bfb39e4c911f29b/docs/prompt/Trend_Leader_Current_Work.md)는 사용자 제공 실측이며 아직 dev 미통합. 실제 서버 직접 접속 아님. 실행 후 실제 계정 잔액 미확인. [16 배포 가이드](../08-ci-cd/16_Deployment_Guide_20261208.md)와 동일 증거를 사용한다.
 
+12/9 R2/시연 데이터 후속: R2 후보 조사 결과: Shopping 비게시 3회 후보0, 관광음식 API 직접 명칭 일치 없음, FOOD Catalog 존재·분류 근거 한정 조건부 채택/운영 Binding0, TVmaze 후순위. Apple Feed 및 TMDB 조건부 HOLD. 공급원 확장/Resolver 개발은 평가 전 동결. 동일 R20 Probe 재실행 및 Timer 활성화는 요구하지 않는다. R1 실행 직후 잔액 미확인은 역사적 사실이며 이후 별도 Dashboard 관측과 구분한다. [12/9 평가 직전 사용자 실측 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/310fb14558ef6e2e168f46b0203c33fdb9068717/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 21:05:28 KST 수동 검토 콘텐츠 9건/27 INSERT 반입 완료(EXHIBITION_CURATED_APPEND_COMMITTED, manual_content=true, automatic_supply=false, api_verified=false). 신규 제품/공급원 개발 동결 및 평가 시 무인 자동 공급 활성화 불요로 사용자 결정. 기존 3건이 유효·조회 가능하다는 전제에서 총12건/6분야 각2 예상이며 전체 DB/API/APK readback 및 6분야 검증은 미확인. 사용자 앱 화면의 삼성 월렛·에이피 뷰티 카드 일부 관측(삼성 월렛 세부분류·업데이트·원문 보기 표시; 실제 링크 이동 미확인). 수동 콘텐츠는 자동 공급 실적이 아니며 평가 후 별도 승인된 정리 대상이다. 핵심 제품 로직 및 기존 15개 코드 발췌는 변경하지 않는다.
+
 ## 11. 결론
 
 실제 코드 발췌와 설계상 대안 비교를 연결했다. 8개 로직 분류 및 대안 비교는 설명이며 새 계약이 아니다. 사용자 기능의 인증·집합·페이지·노출 무결성과 공급의 적격 분류·독립 검증·최소권한·단건 저장·미확정 중단을 구분한 것이 핵심 성과이다. 공급량 부족 및 최종 APK Acceptance는 별도 검증 대상으로 남긴다. 기존 CI 증거를 재사용했으며 신규 시험, 외부 요청, 제품 코드·DB·운영 변경 및 PR 병합 없음.
