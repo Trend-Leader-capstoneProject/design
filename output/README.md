@@ -238,6 +238,11 @@
 | 15_CI_CD_Pipeline.pdf | `ef2fd7c51d5ab2b5df23375b4aeb6b69a245e35667848a532dc5ed99a0c3056b` |
 | 16_Deployment_Guide.pdf | `cc4e11d9e01fa3a213ccb89bbcadb80f4cddbfc88f9b040abf0ff89ff3eeb771` |
 
+### 08번 실제 앱 UI 캡처 보완 (2026-12-10 KST)
+
+- 사용자 제공 실제 앱 JPEG12장(1080×2111)을 08번 PDF 9절/12~16쪽에 수록. 인증2·트렌드3·계정2·프로필3·설정2 화면 및 상태로 구분. 원본 JPEG12개 SHA-256이 PDF 추출 이미지와 동일. 기존 11쪽의 목차 신규 항목/쪽 번호 및 캡처 미확보 문장만 보완, 그 외 기존 영역 2x 렌더 픽셀 일치. 기존 링크·named destination17개 보존, 새 목차 링크 추가 및 북마크 확인. Noto Sans CJK KR, 기존 헤더·푸터, 추가5쪽 Poppler 렌더 확인. 새 화면 집계·실기기 전체 검증 판정 변경 없음.
+- `output/pdf/08_Screen_Implementation_Status.pdf` 최신 16쪽, 5,615,340 bytes, SHA-256 `3bd8f80a3e410f48118f3c2dd3411e9b1773720ad027f43214801a552db07731`. 채팅 제공 `08_Screen_Implementation_Status.pdf` 및 `Trend_Leader_최종_제출용_산출물_UI포함.zip` — 13,528,816 bytes, SHA-256 `011e6fb419e5f9285086c848b389895e1e7f0413237761ce5dcbf7f2aab0b3b9`. PDF17개/170쪽, SQL1개, SHA256SUMS, 기존 08번 외 payload17개 바이트 동일, 18개 payload SHA 및 CRC 검증 완료. 직전 제출용 패키지 대체. 제품 dev c160677 유지/열린 PR0 재조회, 신규 테스트·운영 변경·PR 병합 없음. 바이너리 원격 등록 대기.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
