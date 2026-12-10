@@ -39,6 +39,8 @@ API–Service–Repository–MariaDB, 인증·계정의 세션 및 저장 정합
 
 I01~I06 파일에는 pytest integration marker가 존재한다. I07~I08은 Mock 기반 Frontend 연결 계약이며 실제 Frontend–Backend HTTP 통합으로 승격하지 않는다. 실제 DB 검증은 [conftest.py](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/backend/tests/conftest.py)의 TEST_DATABASE_URL 및 대상 승인, 별도 Migration 연결, transaction/savepoint와 rollback fixture를 사용한다. 계정/동시성 등의 독립 연결·별도 fixture는 해당 파일의 계약을 따른다. 운영 DB를 사용하지 않는다.
 
+**최종 동결 revision 대조(2026-12-10):** [이전 근거 revision → 최종 dev 비교](https://github.com/Trend-Leader-capstoneProject/feature/compare/d5d3fb0b6d936740f7ee767e5ee49205698f931c...17594a40c535fec197746f87bb604ab183e491bb)의 26개 변경 파일 중 기존 대표 시험 8개, fixture 및 standalone smoke 3개 경로 변경 없음. 동일 SHA CI 3개 Job 및 R20 smoke 3개 step 성공 재조회. I01/I07 계정·세션 연동은 [PR #105](https://github.com/Trend-Leader-capstoneProject/feature/pull/105), [PR #113](https://github.com/Trend-Leader-capstoneProject/feature/pull/113)의 공동 통합 기여와 연결한다. 개별 node 결과 미확보 유지.
+
 ## 4. R20 격리 실환경 Smoke Test 세부 결과
 
 일반 pytest와 별개로 GitHub-hosted Ubuntu 24.04에서 각각 실제 실행한 standalone script이다. 원본 log의 성공 marker를 직접 확인했으며 각 Job step success도 일치한다.
@@ -107,6 +109,10 @@ I01~I06 파일에는 pytest integration marker가 존재한다. I07~I08은 Mock 
 | 12/06 | 저장/노출 3건, APK 동일 조회 보고 | 기존 운영 read-only 관측; 전체 APK Acceptance 아님 |
 
 마지막 행은 [Current Work](https://github.com/Trend-Leader-capstoneProject/feature/blob/d5d3fb0b6d936740f7ee767e5ee49205698f931c/docs/prompt/Trend_Leader_Current_Work.md)의 DEMO-DATA-01-A/C 사용자 보고이다. 마지막 확인 배포 revision 0ee1cefa와 dev 17594a4를 구분한다. 서로 다른 실행의 결과를 합쳐 최신 전체 E2E 성공으로 판정하지 않는다.
+
+### 5.1 평가용 콘텐츠 연동 관측 (12/10)
+
+[최종 동결 인수인계](https://github.com/Trend-Leader-capstoneProject/feature/blob/384d471ab84b34a882b61a61dae67427de72f845/docs/prompt/Trend_Leader_Current_Work.md) (PR #156, dev 미통합): 12/9 수동 9건/27 INSERT 반입 완료 및 12/10 전체 API 12건·설치 APK 맞춤 목록 사용자 확인, 별도 read-only preflight categories44/trends12/sources12/maps12, db_writes0. 신규12건/36 INSERT 승인 후 Godot 4.8 RC 3 공개/Python 3.15.3 공개 카드 표시 확인. 최종 COMMITTED JSON·신규 ID·전체 API readback 미확보로 24건은 예상치이다. 수동 반입은 신규 자동 공급 성공과 구분한다. FINAL-DATA-06 격리 SQLite 및 대역 시험 26/26 PASS는 별도 과거 보고이며 동일 CI 집계 및 실제 MariaDB smoke에 추가하지 않는다. 제품/APK/서버/기존 데이터 동결 유지, 추가 공급·재배포·재반입 금지.
 
 ## 6. 결함 및 회귀 증거
 

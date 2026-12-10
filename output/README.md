@@ -173,6 +173,12 @@
 | `14_Bug_Issue_Report.pdf` | 10 | 401143 | `00e5163c9132f3db9cf0317cd9d0c7829ca039496f233140fcbb67e8193c243c` |
 | `16_Deployment_Guide.pdf` | 10 | 2177570 | `f33ce7a24de60225775fe59ddac0f2aa620eee812430c9786e0b98841b99371b` |
 
+### FR-04-B-3-B / 12 — 통합 테스트 결과서 PDF (2026-12-10 KST)
+
+- [12 작성 기준 원문](https://github.com/Trend-Leader-capstoneProject/design/blob/f614cf55444c5e9409deb135d775f1ff6e5a4402/output/06-testing/12_Integration_Test_Report.md) blob `cfc8da34f93b0d6e136653fc5d5d844f17125964`. 기존 7개 표45행 FNV-1a `87d1c199`/`46aded36`/`2d025fc5`/`1f521d9e`/`606b3fe9`/`ea5f079a`/`6c0ac14d` 일치. 통합 Test Report와 대표 영역8행/marker22행/관측7행 표 완전 일치(요약표와 smoke 스크립트 표는 서로 다른 표현이나 집계 일치). dev17594a4 및 CI 3 Job/3 smoke step success 재조회, 이전 근거 revision 대비 26파일 중 기존 시험/fixture/smoke 경로 변경 없음. 팀원 공동 통합 PR #105/#113 근거, FINAL-DATA-06 DB/API12건·신규 카드2건·예상24건 및 별도 SQLite/대역26 PASS 구분. 3536 혼합 PASS/1 SKIP과 standalone smoke3 및 내부22 확인점 중복 합산 금지.
+- 사용자 확정 제출용 편집 기준 적용: 원문 7절의 남은 통합/시스템 검증 및 최종 제출 전 추가 작업 계획은 PDF 독립 절에서 제외, 기존 운영 관측·검증 범위·미확정 사실은 5~6절에 유지. 원격 Markdown의 역사적 원문 및 통합 Test Report 보존. 실제 DB 사용 I01~I06/Mock 계약 I07~I08 구분. PDF v1.1/템플릿 v1.2, A4 세로7/가로1 총8쪽, H2 목차6항목/전용1쪽(3/3/4/5/7/8), marker22개 및 최종 marker4개 PDF 텍스트 확인, 외부 링크28개 작업본과 PDF 주석 일치, 페이지 밖 단어0, 원본 로고 SHA256 일치, Poppler 전체 렌더 검토. 마지막 결론 단독 페이지 대신 회귀 증거와 함께 배치.
+- 등록 예정 `output/pdf/12_Integration_Test_Report.pdf` — 434861 bytes, SHA-256 `af8086c7d978b46ad57004bd70e8b556a8ce19254007bba92a74fb976a200e44`. 채팅 제공 `12_Trend_Leader_통합_테스트_결과서.pdf`. 최신 누적 `Trend_Leader_PDF_제출용_정리본_01-02-03-04-05-06-07-08-09-10-11-12-14-15-16.zip`(8,165,063 bytes, SHA-256 `742da00e675f353a2c9cb640bb99b55c0a539f737b458035a8c1183b0c7bbc28`, PDF16개/SQL1개/SHA256SUMS). 직전 제출용 정리본 PDF15개/SQL1개 바이트 및 SHA 보존, 새 manifest/CRC 검증 완료. 전체 요구 산출물 PDF 15/16 완료, 바이너리 원격 등록 및 최종 제출 승인 대기. 신규 시험·CI dispatch·운영 변경·PR 병합 없음. 다음: FR-04-B-3-C / 13 시스템 테스트 결과서.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
