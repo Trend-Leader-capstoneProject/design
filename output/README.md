@@ -94,6 +94,12 @@
 - 등록 예정 `output/pdf/03_PR_Branch_History.pdf` — 447705 bytes, SHA-256 `f18190728ab22bb51f8b7484eb88659f07b43c52bd6aa35e93ad86c1a3422661`.
 - 채팅 제공 `03_Trend_Leader_Git_Repository_Collaboration.pdf`, `03_Trend_Leader_PR_Branch_History.pdf`, `Trend_Leader_PDF_GitHub_upload_01-02-03-06.zip`(5 PDF 및 SHA256SUMS, 기존 3종 바이트 일치). 로컬 GitHub DNS 제한 지속 및 바이너리 전달 경로 미확보로 PDF 원격 등록 대기. 신규 제품·운영 실행·PR merge 없음. 다음: 04 DB 스키마 DDL PDF.
 
+### FR-04-B-2 / 04 — DB 스키마 DDL 설명서 및 SQL 원본 (2026-12-10 KST)
+
+- [04 설명 원문](02-database/04_DB_Schema_Description_20261208.md) blob `09bb0bfe8b75f39c0f1c281a9d22c5f34f4fd863`, [SQL 원본](02-database/04_Trend_Leader_Schema_DDL_20261208.sql) blob `02feecaa7d73a4e4d7bda84203b607b5f1e418ac` 보존. 기존 FR-02-C 검증 재사용. PDF 문서 v1.1/템플릿 v1.2, A4 세로7/가로1 총8쪽, 목차6개(3/3/5/5/6/8), 표70행 원문 체크섬 일치, 고유 외부 링크16개, 17개 테이블/11개 index 이름 PDF 추출 확인, 페이지 밖 텍스트0. 17개 테이블 표 가로 한 쪽 배치. 조회 인덱스/검증절 분리 후 전체 렌더 검사; 최종 전달 PDF의 8쪽 Poppler 렌더 픽셀 일치. 개발 동결/수동 반입 증거는 6.3절 보완이며 DB 구조 변경 아님.
+- SQL 사본 Git blob SHA 원격 일치, 16714 bytes, SHA-256 `084b40e6f6ae765f3b4bf98f3047904dac073184a81755271be26be4022bb5eb`. CREATE TABLE17/INDEX11, 컬럼116, PK17/FK18/UQ20/CK2, CASCADE14/RESTRICT3/SET NULL1. DDL 실행, 운영 DB 연결, 물리 스키마 재검증 없음. 기존/운영 DB 적용 금지. SQL은 이미 저장소에 존재함.
+- 등록 예정 `output/pdf/04_DB_Schema_DDL.pdf` — 428290 bytes, 최종 전달본 SHA-256 `7836fab1560762beed510c1079a84433e5098b1e93a76c502a0f3d00381abf97`. 채팅 제공 `04_Trend_Leader_DB스키마_DDL.pdf`, `04_Trend_Leader_Schema_DDL_20261208.sql`, `Trend_Leader_PDF_GitHub_upload_01-02-03-04-06.zip`(PDF6개/SQL1개/SHA256SUMS). 기존 01/02/03본문/03부록/06은 이전 누적 ZIP에서 원격 인덱스의 SHA256과 일치한 바이트 그대로 보존함. 별도 첨부 03 PDF의 해시는 ZIP과 달라 기존 ZIP을 정본 기준으로 선택함. 새 PDF 바이너리 원격 등록 대기, SQL 중복 추가 없음. 다음: 05 API 구현·미구현 현황표.
+
 ## 관리 기준
 
 - 요구 산출물 01~16 번호를 유지하고, 필요한 자료가 생길 때만 파일 또는 하위 폴더를 추가한다.
